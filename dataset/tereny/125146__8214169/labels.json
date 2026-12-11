@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 2.2,
+  "max_wysokosc": 20.0,
+  "min_pbc": 25.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "2,2",
+  "max_wys": "20",
+  "pow_bio": "25",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna z usługami nieuciążliwymi",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe:\nzabudowa\nmieszkaniowa\nwielorodzinna z usługami nieuciąďliwymi",
+   "section": "§ 24 pkt 1 lit. a",
+   "page": 40474,
+   "quote_ok": true,
+   "note": "Brak odrębnie określonego przeznaczenia dopuszczalnego. § 24 pkt 2 lit. f ustala usługi nieuciążliwe w parterach budynków dostępne od strony ulicy. § 6 ust. 1 pkt 15 wyklucza usługi uciążliwe."
+  },
+  "intensywnosc_max": {
+   "value": 2.2,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maks. wskačnik intensywnoċci zabudowy\ndziałki budowlanej I=2,2",
+   "section": "§ 24 pkt 2 lit. b",
+   "page": 40474,
+   "quote_ok": true,
+   "note": "Wskaźnik odnosi się do działki budowlanej. Według definicji w § 2 ust. 1 pkt 13 liczony jest od powierzchni całkowitej kondygnacji naziemnych."
+  },
+  "max_wysokosc": {
+   "value": 20.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokoċć zabudowy 20 m",
+   "section": "§ 24 pkt 2 lit. c",
+   "page": 40474,
+   "quote_ok": true,
+   "note": "Wysokość w metrach nad poziomem terenu (n.p.t.). Sposób liczenia wysokości określa definicja w § 2 ust. 1 pkt 15."
+  },
+  "min_pbc": {
+   "value": 25.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "min. powierzchnia biologicznie czynna na\ndziałce budowlanej - 25%",
+   "section": "§ 24 pkt 2 lit. a",
+   "page": 40474,
+   "quote_ok": true,
+   "note": "Wskaźnik odnosi się do działki budowlanej. § 6 ust. 1 pkt 1 lit. f nakazuje min. 70% powierzchni biologicznie czynnej na obszarze Systemu Przyrodniczego Warszawy; czy MW 5 leży w tym obszarze, wynika tylko z rysunku planu."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Ustalenia dla MW 5 podają tylko wysokość w metrach, bez liczby kondygnacji."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

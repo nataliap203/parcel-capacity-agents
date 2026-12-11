@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "Zab. miesz. wielorodzinna z dop. usług",
+  "intensywnosc_max": 2.5,
+  "max_wysokosc": 20.0,
+  "min_pbc": 25.0,
+  "max_kondygnacje": 5.0
+ },
+ "miasto_surowe": {
+  "inten_zab": "2,5",
+  "max_wys": "20",
+  "pow_bio": "25",
+  "licz_kond": "5"
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe: zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 102 pkt 1 lit. a",
+   "page": 92,
+   "quote_ok": true,
+   "note": "Przeznaczenie dopuszczalne: usługi, z zakazem usług związanych z produkcją artykułów żywnościowych, zakładów żywienia zbiorowego i zakładów przechowujących artykuły żywności (§ 102 pkt 1 lit. b). W rejonach wskazanych na rysunku planu usługi w parterach dostępne bezpośrednio od strony dróg publicznych (§ 102 pkt 2 lit. a). Usługi w budynkach wolnostojących lub w lokalach wbudowanych w budynki mieszkalno-usługowe (§ 102 pkt 2 lit. b). Wg § 2 pkt 4 i 5 przeznaczenie podstawowe to min. 60%, a dopuszczalne maks. 40% powierzchni użytkowej budynków na działce budowlanej."
+  },
+  "intensywnosc_max": {
+   "value": 2.5,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksymalna intensywność zabudowy – 2,5",
+   "section": "§ 102 pkt 3 lit. a",
+   "page": 92,
+   "quote_ok": true,
+   "note": "Wskaźnik 2,5 jest łączny; ten sam przepis ogranicza intensywność nadziemną do 1,8."
+  },
+  "max_wysokosc": {
+   "value": 20.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokość zabudowy – 20 metrów, przy czym dla infrastruktury technicznej – 30 metrów",
+   "section": "§ 102 pkt 3 lit. e",
+   "page": 92,
+   "quote_ok": true,
+   "note": "Zapis główny to 20 m; dla infrastruktury technicznej dopuszczono 30 m. Teren leży w granicach powierzchni ograniczających wysokość zabudowy w rejonie lotniska Chopina (§ 102 pkt 5 lit. d, § 11 pkt 8); ograniczenia wynikają z dokumentacji rejestracyjnej lotniska, której tu nie ma."
+  },
+  "min_pbc": {
+   "value": 25.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny udział procentowy powierzchni biologicznie czynnej – 25% powierzchni działki budowlanej",
+   "section": "§ 102 pkt 3 lit. d",
+   "page": 92,
+   "quote_ok": true,
+   "note": null
+  },
+  "max_kondygnacje": {
+   "value": 5.0,
+   "value_text": null,
+   "unit": "kondygnacje",
+   "status": "verified",
+   "quote": "maksymalna liczba kondygnacji nadziemnych – 5",
+   "section": "§ 102 pkt 3 lit. f",
+   "page": 92,
+   "quote_ok": true,
+   "note": null
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

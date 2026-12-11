@@ -1,0 +1,21 @@
+{
+ "teren_id": 8203557,
+ "symbol": "D.11.MW(U)",
+ "kategoria": "MW",
+ "split": "dev",
+ "parcel_id": "146515_8.0711.192/2",
+ "parcel_share": 1.0,
+ "parcel_zones": [
+  [
+   "D.11.MW(U)",
+   1.0
+  ]
+ ],
+ "uchwala_id": 130247,
+ "plan": "LXXI/2322/2022",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego obszaru Stara Miłosna Południe część I",
+ "data_aktu": "2022-10-13",
+ "obowiazuje_od": "2022-11-25",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2022&book=0&position=10907",
+ "text_file": "dataset/uchwaly/130247.txt"
+}

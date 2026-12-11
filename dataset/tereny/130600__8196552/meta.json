@@ -1,0 +1,21 @@
+{
+ "teren_id": 8196552,
+ "symbol": "B1.MW(U)",
+ "kategoria": "MW",
+ "split": "test",
+ "parcel_id": "146507_8.0211.8/1",
+ "parcel_share": 1.0,
+ "parcel_zones": [
+  [
+   "B1.MW(U)",
+   1.0
+  ]
+ ],
+ "uchwala_id": 130600,
+ "plan": "LXXX/2609/2023",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego rejonu ul. Podskarbińskiej – część I",
+ "data_aktu": "2023-04-20",
+ "obowiazuje_od": "2023-05-23",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2023&book=0&position=5604",
+ "text_file": "dataset/uchwaly/130600.txt"
+}

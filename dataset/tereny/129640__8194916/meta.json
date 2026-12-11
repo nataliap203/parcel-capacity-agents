@@ -1,0 +1,21 @@
+{
+ "teren_id": 8194916,
+ "symbol": "A1.MW",
+ "kategoria": "MW",
+ "split": "test",
+ "parcel_id": "146514_8.1146.2/10",
+ "parcel_share": 1.0,
+ "parcel_zones": [
+  [
+   "A1.MW",
+   1.0
+  ]
+ ],
+ "uchwala_id": 129640,
+ "plan": "LV/1699/2021",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego rejonu ulicy Krupniczej",
+ "data_aktu": "2021-10-14",
+ "obowiazuje_od": "2021-11-17",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2021&book=0&position=9264",
+ "text_file": "dataset/uchwaly/129640.txt"
+}

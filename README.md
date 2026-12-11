@@ -1,340 +1,62 @@
 # MPZP Multi-Agent Screening
 
-System wieloagentowy, który dla działki w Warszawie wyciąga z uchwały MPZP ograniczenia planistyczne (z cytatem i paragrafem) i liczy orientacyjny PUM w trzech scenariuszach. Projekt porównuje cztery strategie orkiestracji (B, S, P, SL) pod względem jakości, kosztu i powtarzalności.
+Projekt porównuje dwie strategie ekstrakcji ustaleń planistycznych z warszawskich uchwał MPZP. Wynik ekstrakcji zawiera wartości, cytaty i numery paragrafów.
 
-> Wynik to **wstępny screening działki**, a nie projekt architektoniczny ani opinia prawna. Modele czytają tekst, a liczy kod.
+**Autorzy:** Mikołaj Fiedorczuk, Natalia Pieczko
 
-**Autorzy:** Mikołaj Fiedorczuk, Natalia Pieczko · **Stack:** Python 3.14, LangGraph, Claude (Anthropic API), Pydantic v2, LangSmith, uv
+## Do wtorku 15.12
 
----
+- [ ] **Wczytanie datasetu.** Dla każdego przypadku pobrać symbol terenu i ścieżkę do tekstu uchwały z `meta.json`.
+- [ ] **Strategia B.** Jeden agent wyciąga ustalenia z tekstu uchwały dla wskazanego terenu i zwraca JSON.
+- [ ] **Strategia S.** Agenci działają kolejno. Ekstraktor wyciąga ustalenia, krytyk sprawdza cytaty, a krok raportu zapisuje wynik w tym samym formacie JSON co B.
+- [ ] **Benchmark na JSON-ach.** Uruchomić B i S na tych samych przypadkach, porównać wyniki z `labels.json` i zapisać osobne podsumowanie dla obu strategii.
 
-## Spis treści
+## Architektura agentów
 
-- [Szybki start](#szybki-start)
-- [Status i plan prac](#status-i-plan-prac)
-- [Architektura](#architektura)
-- [Strategie orkiestracji](#strategie-orkiestracji)
-- [Krytyk](#krytyk)
-- [Kontrakt danych](#kontrakt-danych)
-- [Kalkulator chłonności](#kalkulator-chłonności)
-- [Tracing i ewaluacja](#tracing-i-ewaluacja)
-- [Struktura repo](#struktura-repo)
+Role strategii S na podstawie [dokumentacji wstępnej (§ 3.2–3.6)](docs/System%20wieloagentowy%20do%20rozwi%C4%85zywania%20zada%C5%84%20-%20dokumentacja%20wst%C4%99pna.pdf). Gotowy dataset dostarcza symbol terenu i tekst uchwały. Agenci zapisują wyniki we wspólnym stanie grafu.
 
----
+### Agent Ekstrakcji
+
+```mermaid
+flowchart TB
+    META["Symbol terenu z meta.json"] --> BM25["Wybierz paragrafy przez BM25"]
+    TEXT["Tekst uchwały z datasetu"] --> PARSE["Podziel tekst na numerowane paragrafy"] --> BM25
+    BM25 --> EXTRACT["Odczytaj ustalenia ogólne i szczegółowe"]
+    EXTRACT --> CONSTRAINTS["Constraint: teren, parametr, wartość, jednostka, cytat i paragraf"]
+```
+
+### Krytyk
+
+```mermaid
+flowchart TB
+    IN["Ograniczenia i tekst uchwał"] --> VERIFY["Sprawdź w kodzie obecność cytatu i podanej wartości"]
+    VERIFY --> CHECK["Oceń wyjątki, odesłania, ustalenia ogólne, konflikty i jednostki"]
+    CHECK --> OUT["Ograniczenia ze statusami i uwagi Feedback"]
+```
+
+### Agent Raportu
+
+```mermaid
+flowchart TB
+    IN["Ograniczenia po weryfikacji"] --> CALC["Kalkulator PUM: trzy scenariusze lub wskazanie braków"]
+    IN --> MERGE["Złóż kartę działki z parametrami i cytatami"]
+    CALC --> MERGE
+    MERGE --> OUT["Report: JSON i Markdown z wynikiem, brakami i zastrzeżeniami"]
+```
+
+## Dataset
+
+[Dataset](dataset/README.md) zawiera 20 terenów z 10 planów i podział na 6 przypadków dev oraz 14 test. `labels.json` trafia wyłącznie do benchmarku. Etykiety pochodzą z danych miasta i preanotacji modelu, a ręczna weryfikacja pozostaje w toku.
 
 ## Szybki start
 
+Obecnie działa demonstracja `example`. B, S i benchmark są na liście zadań powyżej.
+
 ```bash
 uv sync
-cp .env.example .env                    # albo utwórz .env ręcznie (patrz niżej)
-cp <GeoScan>/mpzp-snapshot-warszawa/mpzp_warszawa.sqlite data/
-uv run mas S 146502_8.1111.16           # strategia (B albo S) na działce -> runs/<run_id>.{json,md}
-uv run example                          # przewodnik po LangGraph na przykładowym §
-uv run pytest
+cp .env.example .env  # przy pierwszej konfiguracji
+uv run example
+uv run example --break-quote
 ```
 
-Każdy przebieg zapisuje kartę działki (`runs/<run_id>.md`), pełny `Report` (`.json`) i dopisuje `RunTrace` do `runs/traces.jsonl`. `run_id` jest tym samym identyfikatorem co trace w LangSmith.
-
-`.env` w katalogu głównym repo (nie trafia do gita) wczytuje się sam przy imporcie pakietu:
-
-```bash
-ANTHROPIC_API_KEY=sk-ant-...
-LANGSMITH_API_KEY=lsv2_...
-LANGSMITH_TRACING=true
-LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
-LANGSMITH_AGENT_ID=mas-nlp
-LANGSMITH_AGENT_ENVIRONMENT=local
-```
-
-Modele, limity, progi i założenia scenariuszy są w [`config.yaml`](config.yaml). To jedno źródło prawdy dla wszystkich strategii.
-
----
-
-## Status i plan prac
-
-Terminy: wstępne wyniki **15.12**, oddanie **12.01**. **M** = Mikołaj, **N** = Natalia. `[x]` oznacza zrobione i sprawdzone. Kod, który przeszedł tylko test dymny (jeden przebieg na jednej działce), to wciąż `[ ]`.
-
-### Do 15.12
-
-- [x] **1.** Repo, uv, `config.yaml`, `.env`, `uv run fetch-data` — M · 1 h
-- [x] **2.** Kontrakt Pydantic + `RunState` + testy — M · 2 h
-- [x] **3.** Klucz API Anthropic — M · 0,5 h
-- [x] **4.** LangSmith: agent `mas-nlp` (EU), tagi, metadane — M · 0,5 h
-- [ ] **5.** `RunTrace` do JSONL — M · 1 h · _zapis działa; brak `cost_usd`_
-- [ ] **6.** Dobór 5–10 terenów (połowa losowo, połowa trudnych) — N · 1 h
-- [ ] **7.** PDF-y planów — M · 0,5 h · _sprawdzić, czy strony z tekstu zgadzają się z PDF-em; jeśli tak, odpada_
-- [ ] **8.** Parser § ze stroną — M · 4 h · _jest; przejrzeć na kilku uchwałach, 8/325 planów się nie dzieli_
-- [ ] **9.** BM25 — M · 1 h · _jest; sprawdzić, czy łapie wszystkie paragrafy z parametrami_
-- [ ] **10.** Agent Źródeł — M · 2 h · _SQL działa; część LLM (unieważnienia) nieuruchomiona_
-- [ ] **11.** Agent Ekstrakcji + prompt — M · 4 h · _test dymny; iteracja promptu na wybranych terenach_
-- [ ] **12.** `verify_quote()` + testy — N · 2 h · _jest z testami; sprawdzić próg na prawdziwych cytatach_
-- [ ] **13.** Krytyk — M · 3 h · _test dymny; czy łapie realne błędy (H2)_
-- [ ] **14.** Agent Raportu — N · 2 h · _deterministyczny; zdecydować, czy potrzebny LLM_
-- [ ] **15.** Kalkulator + testy — M · 2 h · _własne wzory; uzgodnić z `compute_site_yield` z GeoScan_
-- [ ] **16.** Graf B — M · 2 h · _test dymny; prompt do dostosowania z GeoScan_
-- [ ] **17.** Graf S — M · 2 h · _test dymny_
-- [ ] **18.** Graf P — M · 2 h
-- [ ] **19.** Wytyczne anotacji — N · 1 h
-- [ ] **20.** Preanotacja modelem + arkusz — M · 2 h
-- [ ] **21.** Weryfikacja 5 terenów, oboje niezależnie — M + N · 3 h
-- [ ] **22.** Zgodność anotatorów — N · 0,5 h
-- [ ] **23.** Skrypt metryk + CSV — N · 4 h
-- [ ] **24.** Wiersz „dane miasta bez LLM” — N · 1 h
-- [ ] **25.** Przebiegi B, S, P + debugowanie — M · 3 h
-- [ ] **26.** Tabela wyników + przypadek wyłapany przez Krytyka — M + N · 2 h
-- [ ] **27.** Dokumentacja wstępnych wyników — M + N · 4 h
-
-### Do 12.01
-
-- [ ] **28.** Graf SL (opcjonalnie V, S0, A) — M · 6 h
-- [ ] **29.** Rozszerzenie do 15–20 terenów + kontrola pominięć na 3–5 — M + N · 8 h
-- [ ] **30.** Poprawki promptów, pełne przebiegi × 3 — M · 6 h
-- [ ] **31.** Bootstrap, wykresy jakość vs koszt, LLM-as-a-judge — N · 7 h
-- [ ] **32.** Analiza błędów MAST, porównanie z literaturą — M + N · 8 h
-- [ ] **33.** Wnioski H1–H3, README, dokumentacja, prezentacja, ZIP — M + N · 17 h
-
-### Uwagi
-
-- **Ścieżka krytyczna:** parser (#8) → Ekstraktor (#11) → przebiegi (#25). Plan B na 15.12: oddać B i S, a P dokończyć później.
-- **Model do preanotacji (#20) musi być inny i mocniejszy niż model eksperymentu**, inaczej system jest oceniany własnymi odpowiedziami.
-- **W dokumentacji (1.5)** zmienić „opisanych ręcznie” na „zweryfikowanych ręcznie”.
-
----
-
-## Architektura
-
-Czterech agentów LLM, deterministyczny kod i graf LangGraph. Agenci zajmują się tym, co wymaga rozumienia tekstu. Wszystko, co da się policzyć albo sprawdzić jednoznacznie, robi kod.
-
-```mermaid
-flowchart TB
-    IN([ID działki]) --> SRC[Agent Źródeł]
-    DB[(snapshot SQLite)] -.-> SRC
-    DB -.-> IDX[parser § + BM25]
-    SRC -->|PlanContext| EXT[Agent Ekstrakcji]
-    IDX -.->|top-k §| EXT
-    EXT -->|Constraint unverified| CRIT[Krytyk]
-    CRIT -->|Constraint + status| REP[Agent Raportu]
-    REP -.->|tool| CALC[[Kalkulator PUM]]
-    REP --> OUT([Report JSON + MD])
-
-    classDef llm fill:#e8f0fe,stroke:#4a6fd1,color:#1a2b5c
-    classDef code fill:#eef7ee,stroke:#4a9a4a,color:#1d3d1d
-    class SRC,EXT,CRIT,REP llm
-    class CALC,IDX,DB code
-```
-
-<sub>Niebieskie węzły to agenci LLM, zielone to deterministyczny kod.</sub>
-
-| Agent | Robi | Wejście | Wyjście |
-|---|---|---|---|
-| **Źródeł** | plan obowiązujący, zmiany, rozstrzygnięcia nadzorcze i wyroki, tereny pod działką z udziałami; zgłasza braki zamiast pustego wyniku | ID działki | `PlanContext` |
-| **Ekstrakcji** | ustalenia ogólne i szczegółowe dla każdego symbolu, z cytatem i § | `PlanContext` + paragrafy z BM25 | `Constraint[]` |
-| **Krytyk** | `verify_quote()`, potem LLM: pominięte wyjątki, konflikty, jednostki | `Constraint[]` + tekst uchwał | statusy, `Feedback[]` |
-| **Raportu** | wywołuje kalkulator, składa kartę działki | zweryfikowane `Constraint[]` | `Report` |
-
-### Stan grafu
-
-Agenci nie rozmawiają ze sobą bezpośrednio. Każdy czyta wspólny `RunState` ([`state.py`](src/projekt_nlp/state.py)) i pisze tylko do swoich pól:
-
-| Pole | Pisze | Reducer |
-|---|---|---|
-| `context` | Źródeł | nadpisanie |
-| `extracted` | Ekstrakcji | **append**, dzięki czemu P i SL nie nadpisują sobie wyników |
-| `reviewed`, `feedback`, `iteration` | Krytyk | nadpisanie |
-| `steps` | każdy węzeł | **append** |
-| `report` | Raportu | nadpisanie |
-
----
-
-## Strategie orkiestracji
-
-Wszystkie strategie mają ten sam model, kontrakt i `config.yaml`. S, P i SL współdzielą też agentów i prompty, a różnią się **tylko grafem**. Dzięki temu różnicę w wynikach można przypisać orkiestracji.
-
-<table>
-<tr><th>B: pojedynczy agent (baseline)</th><th>S: sekwencyjna (prompt chaining)</th></tr>
-<tr><td>
-
-```mermaid
-flowchart TB
-    IN([działka]) --> B[Agent B<br/>wszystkie narzędzia] --> OUT([Report])
-```
-
-</td><td>
-
-```mermaid
-flowchart TB
-    SRC[Źródeł] --> EXT[Ekstrakcji] --> CRIT[Krytyk] --> REP[Raportu]
-```
-
-</td></tr>
-<tr><th>P: równoległa (sectioning)</th><th>SL: sekwencyjna z pętlą (evaluator-optimizer, opcjonalna)</th></tr>
-<tr><td>
-
-```mermaid
-flowchart TB
-    SRC[Źródeł] --> G[Ekstr. ogólne] & D[Ekstr. szczegółowe]
-    G & D --> CRIT[Krytyk: scala] --> REP[Raportu]
-```
-
-</td><td>
-
-```mermaid
-flowchart TB
-    SRC[Źródeł] --> EXT[Ekstrakcji] --> CRIT[Krytyk]
-    CRIT -.->|Feedback, iter < max| EXT
-    CRIT -->|ok / limit| REP[Raportu]
-```
-
-</td></tr>
-</table>
-
-| | Wzorzec | Hipoteza | Status |
-|---|---|---|---|
-| **B** | punkt odniesienia | H1 | wymagana |
-| **S** | prompt chaining | H1, H2 | wymagana |
-| **P** | sectioning | H3 | wymagana |
-| **SL** | evaluator-optimizer | – | opcjonalna |
-
----
-
-## Krytyk
-
-Krytyk działa w dwóch etapach. Najpierw sprawdza kod, a dopiero potem model, bo bez zewnętrznej informacji zwrotnej LLM słabo poprawia własne odpowiedzi (Huang i in., 2024).
-
-```mermaid
-flowchart TB
-    C[Constraint unverified] --> Q{verify_quote}
-    Q -->|cytatu brak| F1[Feedback]
-    Q -->|cytat OK| L{LLM: wyjątki,<br/>konflikty, jednostki}
-    L --> V([verified]) & I([inferred]) & X([conflicting])
-    L -->|uwaga| F2[Feedback]
-```
-
-Próg dopasowania cytatu (`quote_match_min_ratio`, po normalizacji białych znaków) jest w `config.yaml`. Status `missing` oznacza, że plan nie ustala parametru. Taki parametr nigdy nie dostaje wartości z domysłu.
-
----
-
-## Kontrakt danych
-
-Pełna definicja jest w [`contract.py`](src/projekt_nlp/contract.py). Reguły pilnuje walidacja, a nie prompt:
-
-- `None` (brak danych) to coś innego niż `0`, a `missing` nie ma wartości ani źródła,
-- każde ograniczenie inne niż `missing` musi mieć `quote` i `section`,
-- parametry liczbowe mają dokładnie jedną dozwoloną jednostkę (np. PBC zawsze w `%`),
-- do `Report` nie może trafić ograniczenie ze statusem `unverified`.
-
-Diagramy pokazują tylko kluczowe pola.
-
-```mermaid
-classDiagram
-    direction TB
-    class Report {
-        open_issues
-        disclaimer
-    }
-    class PlanContext {
-        parcel_id
-        zones, gaps
-    }
-    class Constraint {
-        parameter, applies_to
-        value, unit
-        quote, section
-        status
-    }
-    class PumScenario {
-        name, pum_m2
-        binding_constraint
-    }
-    class RunTrace {
-        strategy, model
-        prompt_version
-    }
-    class Feedback {
-        issue_type, evidence
-        target_agent
-    }
-    Report *-- PlanContext
-    Report *-- Constraint
-    Report *-- PumScenario
-    Report *-- RunTrace
-    RunTrace *-- StepTrace
-    Feedback ..> Constraint
-```
-
-```mermaid
-stateDiagram-v2
-    direction TB
-    [*] --> unverified: ekstrakcja
-    [*] --> missing: brak w planie
-    unverified --> unverified: Feedback (SL)
-    unverified --> verified
-    unverified --> inferred
-    unverified --> conflicting
-```
-
----
-
-## Kalkulator chłonności
-
-Kalkulator to deterministyczna funkcja w Pythonie, którą Agent Raportu wywołuje jako narzędzie. Liczy osobno każdą część działki leżącą na innym terenie i sumuje wyniki. Dla części o powierzchni $A$:
-
-$$
-A_z = A \cdot \min(w_z,\ 1 - PBC_{min}) \qquad
-n = \min\left(\left\lfloor \tfrac{H_{max}}{h_k} \right\rfloor,\ n_{max}\right)
-$$
-
-$$
-P_c = \min(A \cdot I_{max},\ A_z \cdot n) \qquad
-PUM = P_c \cdot k_{PUM}
-$$
-
-| Scenariusz | $h_k$ [m] | $k_{PUM}$ |
-|---|---|---|
-| ostrożny | 3,2 | 0,70 |
-| bazowy | 3,0 | 0,75 |
-| optymistyczny | 2,8 | 0,80 |
-
-Jeśli potrzebny parametr ma status `missing` albo `conflicting`, kalkulator nie zwraca liczby. Podaje wtedy `no_result_reason`, czyli informację, czego brakuje. Raport wskazuje też `binding_constraint`, czyli ograniczenie, które zadziałało pierwsze.
-
----
-
-## Tracing i ewaluacja
-
-```mermaid
-flowchart TB
-    G[graf LangGraph] -->|auto| LS[(LangSmith)]
-    G -->|RunTrace| J[(runs/*.jsonl)]
-    J & GOLD[(data/gold)] --> M[metryki] --> CSV[CSV + wykresy]
-    LS -->|błędy| AQ[anotacja MAST]
-```
-
-- **LangSmith:** podgląd i debugowanie każdego węzła, wywołania modelu i narzędzia. Przebiegi mają tagi `strategy`, `model` i `prompt_version`. Endpoint to EU, agent `mas-nlp`, środowisko `local`.
-- **`RunTrace` → JSONL:** źródło prawdy dla metryk i kosztów. Działa offline i trafia do ZIP-a (darmowy LangSmith trzyma dane tylko 14 dni).
-- **Metryki:** ograniczenie jest trafione, gdy wartość, jednostka i paragraf zgadzają się z anotacją. Precyzję i recall liczymy osobno dla wszystkich ograniczeń i dla krytycznych (H1). Odsetek cytatów nieistniejących i niepotwierdzających wartości liczymy przed Krytykiem i po nim (H2). Powtarzalność to zgodność wyników w 3 powtórzeniach (H3).
-
----
-
-## Struktura repo
-
-```text
-.
-├── config.yaml                  # modele, limity, progi, scenariusze PUM
-├── prompts/v1/                  # prompty agentów, wersja = prompt_version w config.yaml
-├── src/projekt_nlp/
-│   ├── contract.py              # kontrakt Pydantic (Constraint, Report, RunTrace, ...)
-│   ├── state.py                 # RunState grafu LangGraph
-│   ├── config.py                # typowany odczyt config.yaml
-│   ├── llm.py                   # model, prompty, wywołania strukturalne z ponowieniem
-│   ├── tracing.py               # LangSmith: run_config (tagi, metadane, run_id), flush
-│   ├── run.py                   # `uv run mas <strategia> <działka>`
-│   ├── agents/
-│   │   ├── shared/              # Źródeł, Ekstrakcji, Krytyk, Raportu (używane przez S)
-│   │   ├── b/                   # strategia B: jeden agent z narzędziami
-│   │   ├── s/                   # strategia S: graf sekwencyjny na agentach z shared/
-│   │   └── example/             # przewodnik po mechanizmach LangGraph
-│   └── tools/                   # deterministyczne: snapshot, parser §, BM25, verify_quote, kalkulator
-├── data/                        # snapshot SQLite, data/gold (poza gitem)
-├── runs/                        # raporty i traces.jsonl (poza gitem)
-└── tests/
-```
+Przed uruchomieniem ustaw `ANTHROPIC_API_KEY` w `.env`. `--break-quote` celowo psuje cytat, żeby pokazać ponowienie ekstrakcji po uwadze krytyka.

@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 3.2,
+  "max_wysokosc": 20.0,
+  "min_pbc": 40.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "3,2",
+  "max_wys": "20",
+  "pow_bio": "40",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "1) podstawowe – zabudowa mieszkaniowa wielorodzinna;",
+   "section": "§ 34 ust. 1 pkt 1",
+   "page": 22,
+   "quote_ok": true,
+   "note": "Przeznaczenie dopuszczalne – usługi (§ 34 ust. 1 pkt 2). Według § 2 pkt 5 i 6 przeznaczenie podstawowe to nie mniej niż 60%, a dopuszczalne nie więcej niż 40% powierzchni użytkowej wszystkich budynków na działce budowlanej. Teren leży w obszarze wymagającym przekształceń istniejącej zabudowy osiedli modernistycznych (§ 16)."
+  },
+  "intensywnosc_max": {
+   "value": 3.2,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "4) ustala się maksymalną intensywność zabudowy – 3,2, w tym dla części nadziemnej 2,8;",
+   "section": "§ 34 ust. 2 pkt 4",
+   "page": 23,
+   "quote_ok": true,
+   "note": "Łączna maksymalna intensywność 3,2, w tym dla części nadziemnej 2,8."
+  },
+  "max_wysokosc": {
+   "value": 20.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "7) ustala się maksymalną wysokość zabudowy – 20,0 m, przy czym dla wyznaczonych, zgodnie z rysunkiem",
+   "section": "§ 34 ust. 2 pkt 7",
+   "page": 23,
+   "quote_ok": true,
+   "note": "Wartość podstawowa to 20,0 m. W strefach maksymalnej wysokości zabudowy wyznaczonych na rysunku planu obowiązuje odpowiednio 33,0 m (lit. a) i 40,0 m (lit. b); zasięg stref wynika tylko z rysunku. Dodatkowo obowiązują ograniczenia wysokości od lotniska Chopina według przepisów odrębnych (§ 11 ust. 1)."
+  },
+  "min_pbc": {
+   "value": 40.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "6) ustala się minimalny udział procentowy powierzchni biologicznie czynnej – 40%;",
+   "section": "§ 34 ust. 2 pkt 6",
+   "page": 23,
+   "quote_ok": true,
+   "note": "W odniesieniu do powierzchni działki budowlanej. Na terenie wyznaczono też strefę zieleni (§ 34 ust. 3 pkt 1, § 6 ust. 3), w której powierzchnia utwardzona może stanowić maksymalnie 30% powierzchni strefy; to odrębne ograniczenie, a nie wskaźnik powierzchni biologicznie czynnej."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa liczby kondygnacji; wysokość zabudowy jest ustalona wyłącznie w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

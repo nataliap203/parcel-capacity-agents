@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa mieszkaniowa wielorodzinna z dop. usług",
+  "intensywnosc_max": 1.4,
+  "max_wysokosc": 15.0,
+  "min_pbc": 40.0,
+  "max_kondygnacje": 5.0
+ },
+ "miasto_surowe": {
+  "inten_zab": "1,4",
+  "max_wys": "15",
+  "pow_bio": "40",
+  "licz_kond": "5"
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe – zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 100 ust. 1 pkt 1",
+   "page": 50,
+   "quote_ok": true,
+   "note": "Przeznaczenie uzupełniające dopuszczone (§ 100 ust. 1 pkt 2): usługi nieuciążliwe w formie lokali użytkowych realizowanych w budynkach mieszkalnych, zlokalizowane w parterach. Wg § 2 pkt 5 i 6 przeznaczenie podstawowe to nie mniej niż 65%, a uzupełniające nie więcej niż 35% powierzchni użytkowej wszystkich budynków na działce. Zakaz usług motoryzacji (§ 11 ust. 1 pkt 2)."
+  },
+  "intensywnosc_max": {
+   "value": 1.0,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksymalną intensywność zabudowy: 1,0",
+   "section": "§ 100 ust. 2 pkt 1",
+   "page": 50,
+   "quote_ok": true,
+   "note": "Wg § 9 ust. 1 pkt 1 wskaźnik liczony jako stosunek powierzchni całkowitej wszystkich kondygnacji nadziemnych wszystkich budynków na działce do powierzchni działki."
+  },
+  "max_wysokosc": {
+   "value": 15.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalną wysokość zabudowy: 15,0 m",
+   "section": "§ 100 ust. 2 pkt 4",
+   "page": 50,
+   "quote_ok": true,
+   "note": null
+  },
+  "min_pbc": {
+   "value": 40.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny udział procentowy powierzchni biologicznie czynnej w odniesieniu do powierzchni działki:\n40%",
+   "section": "§ 100 ust. 2 pkt 2",
+   "page": 50,
+   "quote_ok": true,
+   "note": "Wg § 9 ust. 2 wskaźnik nie dotyczy przebudowy lub nadbudowy istniejących budynków o przeznaczeniu zgodnym z planem na działkach o mniejszej powierzchni biologicznie czynnej. Na terenie wyznaczono strefy zieleni z maksymalnym udziałem nawierzchni twardej 20% powierzchni strefy (§ 100 ust. 4)."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa maksymalnej liczby kondygnacji dla tego terenu; ustalono tylko wysokość w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

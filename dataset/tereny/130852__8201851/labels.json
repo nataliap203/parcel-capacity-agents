@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna lub usługi",
+  "intensywnosc_max": 2.2,
+  "max_wysokosc": 14.0,
+  "min_pbc": 35.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "2,2",
+  "max_wys": "14",
+  "pow_bio": "35",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna, usługi z zakresu biur, obsługi finansowej, handlu detalicznego (z wyjątkiem stacji paliw), gastronomii, kultury, nauki, wystawiennictwa lub zakwaterowania z zakresu hoteli lub pensjonatów",
+   "unit": null,
+   "status": "verified",
+   "quote": "a) podstawowe: zabudowa mieszkaniowa wielorodzinna, usługi z zakresu biur, obsługi finansowej, handlu",
+   "section": "§ 21 ust. 15 pkt 1 lit. a",
+   "page": 54,
+   "quote_ok": true,
+   "note": "Cytat obejmuje pierwszy wiersz lit. a; pełne brzmienie w value_text. Przeznaczenie dopuszczalne (lit. b): usługi z zakresu sportu, administracji publicznej, poczty i telekomunikacji, zdrowia (z wyjątkiem placówek związanych z całodobowym pobytem pacjentów) lub rzemiosła (z wyjątkiem warsztatów samochodowych). Zgodnie z § 2 ust. 1 pkt 8 i 9 przeznaczenie podstawowe musi zajmować co najmniej 60%, a dopuszczalne nie więcej niż 40% powierzchni działki budowlanej lub powierzchni użytkowej budynków."
+  },
+  "intensywnosc_max": {
+   "value": 2.2,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "d) ustala się maksymalną intensywność zabudowy nadziemnej i podziemnej na działce budowlanej - 2,2,",
+   "section": "§ 21 ust. 15 pkt 2 lit. d",
+   "page": 54,
+   "quote_ok": true,
+   "note": "Wartość 2,2 dotyczy łącznie zabudowy nadziemnej i podziemnej; ten sam przepis ustala maksymalną intensywność zabudowy nadziemnej - 1,4. Zgodnie z § 11 ust. 1 pkt 3 dopuszcza się przebudowę istniejących budynków o większej intensywności, z zakazem rozbudowy i nadbudowy."
+  },
+  "max_wysokosc": {
+   "value": 14.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "b) ustala się maksymalną wysokość zabudowy - 14 m,",
+   "section": "§ 21 ust. 15 pkt 2 lit. b",
+   "page": 54,
+   "quote_ok": true,
+   "note": "Minimalna wysokość zabudowy 8 m (lit. a). Dla terenu nie wyznaczono strefy wysokościowej ani dominanty. Zgodnie z § 11 ust. 1 pkt 2 dopuszcza się przebudowę istniejących budynków wyższych niż ustalona wysokość, z zakazem nadbudowy."
+  },
+  "min_pbc": {
+   "value": 35.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "e) ustala się minimalny procentowy udział powierzchni biologicznie czynnej na działce - 35%,",
+   "section": "§ 21 ust. 15 pkt 2 lit. e",
+   "page": 54,
+   "quote_ok": true,
+   "note": "Rozstrzygnięcie nadzorcze Wojewody Mazowieckiego WNP-I.4131.229.2023 stwierdziło nieważność § 21 ust. 15 pkt 2 lit. e w zakresie sformułowania „na działce”. Wartość 35% pozostaje w mocy; cytat podaje brzmienie pierwotne (z unieważnionym zwrotem). Zgodnie z § 11 ust. 1 pkt 1 udział odnosi się do powierzchni działki budowlanej; dopuszcza się przebudowę i nadbudowę istniejących budynków na działkach o mniejszym udziale, z zakazem rozbudowy."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa liczby kondygnacji; wysokość zabudowy podano wyłącznie w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

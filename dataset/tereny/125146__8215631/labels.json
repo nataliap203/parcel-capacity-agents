@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 1.6,
+  "max_wysokosc": 23.0,
+  "min_pbc": 25.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "1,6",
+  "max_wys": "23",
+  "pow_bio": "25",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna z usługami nieuciążliwymi",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe:\nzabudowa\nmieszkaniowa\nwielorodzinna z usługami nieuciąďliwymi",
+   "section": "§ 23 pkt 1 lit. a",
+   "page": 40473,
+   "quote_ok": true,
+   "note": "Brak odrębnie określonego przeznaczenia dopuszczalnego. § 6 ust. 1 pkt 15 wyklucza usługi uciążliwe. Tymczasowo dopuszcza się użytkowanie istniejących parkingów do czasu realizacji przeznaczenia podstawowego (§ 23 pkt 7 lit. a)."
+  },
+  "intensywnosc_max": {
+   "value": 1.6,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksym. wskačnik intensywnoċci zabu-\ndowy działki budowlanej I=1,6",
+   "section": "§ 23 pkt 2 lit. b",
+   "page": 40473,
+   "quote_ok": true,
+   "note": "Wskaźnik odnosi się do działki budowlanej. Według definicji w § 2 ust. 1 pkt 13 liczony jest od powierzchni całkowitej kondygnacji naziemnych."
+  },
+  "max_wysokosc": {
+   "value": 23.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokoċć zabudowy projek-\ntowanej -23m n.p.t – 6 kondygnacji",
+   "section": "§ 23 pkt 2 lit. c",
+   "page": 40473,
+   "quote_ok": true,
+   "note": "Wartość 23 m n.p.t. dotyczy zabudowy projektowanej. Dla zabudowy istniejącej § 23 pkt 2 lit. d podaje 46 m n.p.t. i 15 kondygnacji."
+  },
+  "min_pbc": {
+   "value": 25.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "min. powierzchnia biologicznie czynna na\ndziałce budowlanej -25%",
+   "section": "§ 23 pkt 2 lit. a",
+   "page": 40473,
+   "quote_ok": true,
+   "note": "Wskaźnik odnosi się do działki budowlanej. § 6 ust. 1 pkt 1 lit. f nakazuje min. 70% powierzchni biologicznie czynnej na obszarze Systemu Przyrodniczego Warszawy; czy MW 4 leży w tym obszarze, wynika tylko z rysunku planu."
+  },
+  "max_kondygnacje": {
+   "value": 6.0,
+   "value_text": null,
+   "unit": "kondygnacje",
+   "status": "verified",
+   "quote": "maksymalna wysokoċć zabudowy projek-\ntowanej -23m n.p.t – 6 kondygnacji",
+   "section": "§ 23 pkt 2 lit. c",
+   "page": 40473,
+   "quote_ok": true,
+   "note": "6 kondygnacji dotyczy zabudowy projektowanej; tekst nie precyzuje, że chodzi o kondygnacje nadziemne. Zabudowa istniejąca: 15 kondygnacji (§ 23 pkt 2 lit. d)."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

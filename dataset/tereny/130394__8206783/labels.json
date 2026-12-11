@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "Zab. miesz. wielorodzinna z dop. usług",
+  "intensywnosc_max": 2.5,
+  "max_wysokosc": 20.0,
+  "min_pbc": 25.0,
+  "max_kondygnacje": 5.0
+ },
+ "miasto_surowe": {
+  "inten_zab": "2,5",
+  "max_wys": "20",
+  "pow_bio": "25",
+  "licz_kond": "5"
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe: zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 71 pkt 1 lit. a",
+   "page": 65,
+   "quote_ok": true,
+   "note": "Przeznaczenie dopuszczalne: usługi (§ 71 pkt 1 lit. b). Usługi w budynkach usługowych wolnostojących lub w lokalach użytkowych wbudowanych w budynki mieszkalno-usługowe (§ 71 pkt 2). Wg § 2 pkt 4 i 5 przeznaczenie podstawowe to min. 60%, a dopuszczalne maks. 40% powierzchni użytkowej budynków na działce budowlanej."
+  },
+  "intensywnosc_max": {
+   "value": 2.5,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksymalna intensywność zabudowy – 2,5",
+   "section": "§ 71 pkt 3 lit. a",
+   "page": 65,
+   "quote_ok": true,
+   "note": "Wskaźnik 2,5 jest łączny; ten sam przepis ogranicza intensywność nadziemną do 2,0."
+  },
+  "max_wysokosc": {
+   "value": 20.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokość zabudowy – 20 metrów",
+   "section": "§ 71 pkt 3 lit. e",
+   "page": 65,
+   "quote_ok": true,
+   "note": "Teren leży w granicach powierzchni ograniczających wysokość zabudowy w rejonie lotniska Chopina (§ 71 pkt 5 lit. c, § 11 pkt 8). Ograniczenia te wynikają z dokumentacji rejestracyjnej lotniska, której tu nie ma."
+  },
+  "min_pbc": {
+   "value": 25.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny udział procentowy powierzchni biologicznie czynnej – 25% powierzchni działki budowlanej",
+   "section": "§ 71 pkt 3 lit. d",
+   "page": 65,
+   "quote_ok": true,
+   "note": null
+  },
+  "max_kondygnacje": {
+   "value": 5.0,
+   "value_text": null,
+   "unit": "kondygnacje",
+   "status": "verified",
+   "quote": "maksymalna liczba kondygnacji nadziemnych – 5",
+   "section": "§ 71 pkt 3 lit. f",
+   "page": 65,
+   "quote_ok": true,
+   "note": null
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

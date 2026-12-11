@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 2.0,
+  "max_wysokosc": 20.0,
+  "min_pbc": 35.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "2",
+  "max_wys": "20",
+  "pow_bio": "35",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe: zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 16 ust. 26 pkt 1 lit. a",
+   "page": 54,
+   "quote_ok": true,
+   "note": "Dopuszczalne: usługi nieuciążliwe bez określenia profilu (§ 16 ust. 26 pkt 1 lit. b). Ponadto dopuszcza się urządzenia infrastruktury społecznej (żłobki, przedszkola, sale rekreacyjno-sportowe, kluby seniorów i podobne), także w parterach budynków mieszkalnych (pkt 2 lit. h). Według § 2 ust. 1 pkt 12 przeznaczenie dopuszczalne zajmuje co najwyżej 40% powierzchni działki budowlanej lub powierzchni użytkowej."
+  },
+  "intensywnosc_max": {
+   "value": 2.0,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "wskaźnik maksymalnej intensywności zabudowy działki budowlanej – 2,0",
+   "section": "§ 16 ust. 26 pkt 2 lit. c",
+   "page": 54,
+   "quote_ok": true,
+   "note": "Wskaźnik odnosi się do działki budowlanej; według § 2 ust. 1 pkt 13 liczony jest z kondygnacji naziemnych w obrysie zewnętrznym."
+  },
+  "max_wysokosc": {
+   "value": 20.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokość zabudowy – 20,0m",
+   "section": "§ 16 ust. 26 pkt 2 lit. d",
+   "page": 54,
+   "quote_ok": true,
+   "note": "Wyjątek w § 16 ust. 26 pkt 2 lit. e: przy wlocie ul. Projektowanej 3 (10KD-L) ustala się lokalizację budynków wyższych, o maksymalnej wysokości 27,0 m, w miejscu oznaczonym na rysunku planu. Wartość 20,0 m dotyczy pozostałej części terenu."
+  },
+  "min_pbc": {
+   "value": 35.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny procent powierzchni biologicznie czynnej dla działki budowlanej – 35%",
+   "section": "§ 16 ust. 26 pkt 2 lit. b",
+   "page": 54,
+   "quote_ok": true,
+   "note": "§ 6 ust. 1 pkt 2 ustala 60% dla bliżej nieokreślonej „części wybranego obszaru” wspomagającego SPW, a dla pozostałych terenów w SPW odsyła do ustaleń szczegółowych. Ustalenia dla 24MW nie stwierdzają wprost położenia w SPW (odwołują się jedynie do § 6 ust. 1 pkt 1a i b), więc przyjęto wartość szczegółową 35%. Jeśli teren leży w SPW, obowiązuje węższa definicja powierzchni biologicznie czynnej z § 6 ust. 1 pkt 2a (bez tarasów i stropodachów)."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa liczby kondygnacji dla tego terenu ani w ustaleniach szczegółowych, ani w ogólnych; wysokość podano tylko w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

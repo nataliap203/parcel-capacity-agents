@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 2.0,
+  "max_wysokosc": 10.5,
+  "min_pbc": 35.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "2",
+  "max_wys": "10,5",
+  "pow_bio": "35",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "przeznaczenie terenu: zabudowa mieszkaniowa wielorodzinna;",
+   "section": "§ 29 pkt 1",
+   "page": 24,
+   "quote_ok": true,
+   "note": "Ustalenia szczegółowe nie wskazują przeznaczenia dopuszczalnego dla tego terenu."
+  },
+  "intensywnosc_max": {
+   "value": 2.0,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksymalna intensywność zabudowy: 2,0 (dla kondygnacji nadziemnych 1,5)",
+   "section": "§ 29 pkt 2 lit. c",
+   "page": 24,
+   "quote_ok": true,
+   "note": "Wartość 2,0 dotyczy całości zabudowy; dla kondygnacji nadziemnych obowiązuje 1,5. Przepis zawiera zastrzeżenie § 9 ust. 9 (istniejąca zabudowa niespełniająca wskaźników: remonty, modernizacja i przebudowa przy zachowaniu gabarytów)."
+  },
+  "max_wysokosc": {
+   "value": 10.5,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokość zabudowy: 10,5 m, z zastrzeżeniem § 9 ust. 9,",
+   "section": "§ 29 pkt 2 lit. f",
+   "page": 24,
+   "quote_ok": true,
+   "note": "Zastrzeżenie § 9 ust. 9: dopuszcza się remonty, modernizację i przebudowę istniejącej zabudowy niespełniającej ustaleń planu co do wysokości, przy zachowaniu dotychczasowych gabarytów."
+  },
+  "min_pbc": {
+   "value": 35.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny udział procentowy powierzchni biologicznie czynnej na działce budowlanej: 35%,",
+   "section": "§ 29 pkt 2 lit. e",
+   "page": 24,
+   "quote_ok": true,
+   "note": "Odniesione do powierzchni działki budowlanej."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa liczby kondygnacji dla terenu 1MW; podana jest tylko wysokość w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

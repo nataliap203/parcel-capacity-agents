@@ -1,0 +1,21 @@
+{
+ "teren_id": 8213410,
+ "symbol": "16.MW",
+ "kategoria": "MW",
+ "split": "test",
+ "parcel_id": "146506_8.0203.29/1",
+ "parcel_share": 1.0,
+ "parcel_zones": [
+  [
+   "16.MW",
+   1.0
+  ]
+ ],
+ "uchwala_id": 131417,
+ "plan": "IX/201/2024",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego rejonu Parku Zachodniego",
+ "data_aktu": "2024-08-29",
+ "obowiazuje_od": "2024-10-01",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2024&book=0&position=8700",
+ "text_file": "dataset/uchwaly/131417.txt"
+}

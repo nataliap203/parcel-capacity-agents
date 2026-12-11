@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 2.0,
+  "max_wysokosc": 20.0,
+  "min_pbc": 40.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "2",
+  "max_wys": "20",
+  "pow_bio": "40",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "mieszkalnictwo wielorodzinne oraz usługi (handel detaliczny z wyjątkiem stacji paliw, biura, obsługa finansowa, rzemiosło z wyjątkiem warsztatów samochodowych, kultura, turystyka, gastronomia, zdrowie, oświata, poczta i telekomunikacja) w formie lokali usługowych w parterach budynków mieszkaniowych, w terenach i miejscach wskazanych na rysunku planu",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe: mieszkalnictwo wielorodzinne, usługi z zakresu handlu detalicznego (z wyjątkiem stacji",
+   "section": "§ 18 pkt 1 lit. a",
+   "page": 18,
+   "quote_ok": true,
+   "note": "Dopuszczalne (§ 18 pkt 1 lit. b): te same rodzaje usług w formie lokali usługowych wydzielonych w budynkach mieszkaniowych, także poza parterami. Dopuszcza się też (lit. c) place zabaw, urządzenia infrastruktury technicznej, drogi wewnętrzne, miejsca gromadzenia odpadów, garaże wbudowane i miejsca parkingowe. Zakaz funkcji innych niż w lit. a i b (lit. d). Przeznaczenie podstawowe to co najmniej 60% powierzchni całkowitej zabudowy działki inwestycyjnej (§ 2 ust. 1 pkt 25). Zakaz stacji paliw i gazu płynnego oraz myjni samochodowych (§ 9 ust. 3)."
+  },
+  "intensywnosc_max": {
+   "value": 2.0,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "wskaźnik maksymalnej intensywności zabudowy – 2,0",
+   "section": "§ 18 pkt 2 lit. b",
+   "page": 18,
+   "quote_ok": true,
+   "note": "Zgodne z ustaleniem ogólnym § 9 ust. 1 pkt 2 lit. b (2,0 dla terenów zabudowy mieszkaniowej, liczone dla działek inwestycyjnych). Tabela na rysunku planu (§ 3 ust. 1 pkt 3 lit. c) podaje wskaźnik dla terenu w procentach; rysunku tu nie ma."
+  },
+  "max_wysokosc": {
+   "value": 20.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokość zabudowy – 20m; maksymalna wysokość 6 kondygnacji",
+   "section": "§ 18 pkt 2 lit. c",
+   "page": 18,
+   "quote_ok": true,
+   "note": "Z zastrzeżeniem § 9 ust. 1 pkt 3: do 20 m z wyłączeniem miejsc lokalizacji dominant wysokościowych, z uwzględnieniem warunków naświetlenia i linii zabudowy sąsiednich terenów. § 18 nie ustala dominant wysokościowych dla terenów MW. Zapis ogólny i szczegółowy są zgodne. Tabela na rysunku planu (§ 3 ust. 1 pkt 3) podaje też maksymalną i minimalną wysokość dla terenu; rysunku tu nie ma."
+  },
+  "min_pbc": {
+   "value": 40.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "wskaźnik minimalny powierzchni biologicznie czynnej – 40%",
+   "section": "§ 18 pkt 2 lit. a",
+   "page": 18,
+   "quote_ok": true,
+   "note": "Zgodne z ustaleniem ogólnym § 9 ust. 1 pkt 1 lit. b (40% dla terenów zabudowy mieszkaniowej wielorodzinnej). Wskaźnik liczony dla działki inwestycyjnej (§ 2 ust. 1 pkt 14)."
+  },
+  "max_kondygnacje": {
+   "value": 6.0,
+   "value_text": null,
+   "unit": "kondygnacje",
+   "status": "verified",
+   "quote": "maksymalna wysokość zabudowy – 20m; maksymalna wysokość 6 kondygnacji",
+   "section": "§ 18 pkt 2 lit. c",
+   "page": 18,
+   "quote_ok": true,
+   "note": "Szósta kondygnacja powinna być cofnięta o minimum 2 m w stosunku do lica elewacji budynku od strony ulic publicznych. Tekst nie precyzuje wprost, że chodzi o kondygnacje nadziemne."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

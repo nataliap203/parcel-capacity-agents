@@ -1,0 +1,21 @@
+{
+ "teren_id": 8198204,
+ "symbol": "C8 MW/U",
+ "kategoria": "MU",
+ "split": "test",
+ "parcel_id": "146511_8.1105.38",
+ "parcel_share": 1.0,
+ "parcel_zones": [
+  [
+   "C8 MW/U",
+   1.0
+  ]
+ ],
+ "uchwala_id": 130852,
+ "plan": "LXXXVIII/2875/2023",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego rejonu ulicy Swojskiej",
+ "data_aktu": "2023-09-21",
+ "obowiazuje_od": "2023-10-19",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2023&book=0&position=10999",
+ "text_file": "dataset/uchwaly/130852.txt"
+}

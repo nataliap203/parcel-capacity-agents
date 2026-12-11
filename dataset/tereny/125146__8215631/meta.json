@@ -1,0 +1,21 @@
+{
+ "teren_id": 8215631,
+ "symbol": "MW 4",
+ "kategoria": "MW",
+ "split": "test",
+ "parcel_id": "146519_8.0416.4/33",
+ "parcel_share": 1.0,
+ "parcel_zones": [
+  [
+   "MW 4",
+   1.0
+  ]
+ ],
+ "uchwala_id": 125146,
+ "plan": "XXVI/504/2011",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego terenu „Żoliborza Dziennikarskiego”",
+ "data_aktu": "2011-10-20",
+ "obowiazuje_od": "2011-12-03",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2011&book=200&position=6017",
+ "text_file": "dataset/uchwaly/125146.txt"
+}

@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 2.0,
+  "max_wysokosc": 15.0,
+  "min_pbc": 50.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "2",
+  "max_wys": "15",
+  "pow_bio": "50",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe - zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 18 ust. 1 pkt 1",
+   "page": 13,
+   "quote_ok": true,
+   "note": "Przeznaczenie uzupełniające (§ 18 ust. 1 pkt 2): nakazane – usługi (w szczególności handel lub gastronomia) w formie lokali użytkowych w parterach budynków w rejonie lokalizacji usług wyznaczonym na rysunku planu; dopuszczone – usługi w formie lokali użytkowych w budynkach poza tym rejonem, wyłącznie w parterach lub na kondygnacjach podziemnych. Wg § 2 pkt 8 i 9 przeznaczenie podstawowe to nie mniej niż 65%, a uzupełniające nie więcej niż 35% powierzchni użytkowej budynków na działce. § 13 ust. 4 pkt 2 zakazuje w pasie 20 m od linii rozgraniczających dróg 1.1.KD-Z, 1.2.KD-Z i 2.KD-Z usług związanych z pobytem dzieci i młodzieży oraz usług zdrowia i opieki społecznej ze stałym lub całodobowym pobytem ludzi."
+  },
+  "intensywnosc_max": {
+   "value": 2.0,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksymalną 2,0, w tym dla zabudowy nadziemnej: 1,5",
+   "section": "§ 18 ust. 2 pkt 1 lit. a",
+   "page": 13,
+   "quote_ok": true,
+   "note": "Wskaźnik łączny 2,0, w tym dla zabudowy nadziemnej 1,5. Wg § 11 ust. 1 pkt 1 intensywność to powierzchnia całkowita zabudowy w odniesieniu do powierzchni działki budowlanej."
+  },
+  "max_wysokosc": {
+   "value": 15.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalną wysokość zabudowy: 15,0 m",
+   "section": "§ 18 ust. 2 pkt 5",
+   "page": 13,
+   "quote_ok": true,
+   "note": null
+  },
+  "min_pbc": {
+   "value": 50.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny udział procentowy powierzchni biologicznie czynnej: 50%",
+   "section": "§ 18 ust. 2 pkt 2",
+   "page": 13,
+   "quote_ok": true,
+   "note": "W odniesieniu do powierzchni działki budowlanej (§ 6 ust. 1, § 11 ust. 2). Dodatkowo w strefach zieleni maksymalny udział nawierzchni twardej wynosi 20% powierzchni strefy (§ 18 ust. 5)."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan określa wysokość zabudowy wyłącznie w metrach; nie ustala maksymalnej liczby kondygnacji."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

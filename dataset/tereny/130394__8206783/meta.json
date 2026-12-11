@@ -1,0 +1,25 @@
+{
+ "teren_id": 8206783,
+ "symbol": "D-8MW(U)",
+ "kategoria": "MW",
+ "split": "dev",
+ "parcel_id": "146512_8.0904.90/25",
+ "parcel_share": 0.999,
+ "parcel_zones": [
+  [
+   "D-8MW(U)",
+   0.999
+  ],
+  [
+   "11.KD-L",
+   0.001
+  ]
+ ],
+ "uchwala_id": 130394,
+ "plan": "LXXIII/2414/2022",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego Obszaru Gołąbki",
+ "data_aktu": "2022-12-08",
+ "obowiazuje_od": "2023-01-12",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2022&book=0&position=14219",
+ "text_file": "dataset/uchwaly/130394.txt"
+}

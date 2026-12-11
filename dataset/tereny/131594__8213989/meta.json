@@ -1,0 +1,21 @@
+{
+ "teren_id": 8213989,
+ "symbol": "1MW",
+ "kategoria": "MW",
+ "split": "test",
+ "parcel_id": "146503_8.0416.44/1",
+ "parcel_share": 1.0,
+ "parcel_zones": [
+  [
+   "1MW",
+   1.0
+  ]
+ ],
+ "uchwala_id": 131594,
+ "plan": "XII/393/2024",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego Wiśniewo w rejonie ul. Fleminga",
+ "data_aktu": "2024-11-28",
+ "obowiazuje_od": "2024-12-31",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2024&book=0&position=12795",
+ "text_file": "dataset/uchwaly/131594.txt"
+}

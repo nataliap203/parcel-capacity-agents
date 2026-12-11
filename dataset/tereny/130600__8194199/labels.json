@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa mieszkaniowa wielorodzinna lub usługi",
+  "intensywnosc_max": 3.0,
+  "max_wysokosc": 24.0,
+  "min_pbc": 30.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "3",
+  "max_wys": "24",
+  "pow_bio": "30",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna lub usługi, z nakazem realizacji usług w parterach budynków",
+   "unit": null,
+   "status": "verified",
+   "quote": "1) zabudowa mieszkaniowa wielorodzinna lub;",
+   "section": "§ 22 ust. 1 pkt 1",
+   "page": 20,
+   "quote_ok": true,
+   "note": "§ 22 ust. 1 nie dzieli przeznaczenia na podstawowe i dopuszczalne; obie funkcje są równorzędne lub wymienne (§ 4 ust. 3 pkt 1). Pkt 2: usługi, z zakazem usług handlu o powierzchni sprzedaży powyżej 1000 m2 oraz usług ochrony zdrowia i pomocy społecznej związanych z całodobowym pobytem pacjentów. Nakaz realizacji usług w parterach budynków – zgodnie z rysunkiem planu (§ 22 ust. 2 pkt 12)."
+  },
+  "intensywnosc_max": {
+   "value": 3.0,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "b) maksymalną: 3,0, w tym nie więcej niż 2,0 dla zabudowy nadziemnej;",
+   "section": "§ 22 ust. 2 pkt 3 lit. b",
+   "page": 21,
+   "quote_ok": true,
+   "note": "Wartość 3,0 dotyczy całej zabudowy (nadziemnej i podziemnej); dla zabudowy nadziemnej nie więcej niż 2,0."
+  },
+  "max_wysokosc": {
+   "value": 20.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "a) maksymalną: 20 m,",
+   "section": "§ 22 ust. 2 pkt 6 lit. a",
+   "page": 21,
+   "quote_ok": true,
+   "note": "Dla zwyżek maksymalna wysokość wynosi 24 m (§ 22 ust. 2 pkt 6 lit. b), w zasięgu nieprzekraczalnych linii zabudowy dla zwyżek wyznaczonych na rysunku planu. Dla obiektu z gminnej ewidencji zabytków (ul. Mińska 69) obowiązuje zakaz nadbudowy (§ 7 ust. 1 pkt 3)."
+  },
+  "min_pbc": {
+   "value": 30.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "4) ustala się minimalny udział procentowy powierzchni biologicznie czynnej: 30%;",
+   "section": "§ 22 ust. 2 pkt 4",
+   "page": 21,
+   "quote_ok": true,
+   "note": "W odniesieniu do powierzchni działki budowlanej (§ 9 ust. 1 pkt 4). Osobno: w strefach zieleni dopuszcza się maksymalnie 30% udział powierzchni utwardzonej (§ 22 ust. 2 pkt 16 lit. a)."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa liczby kondygnacji, ustala jedynie wysokość w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

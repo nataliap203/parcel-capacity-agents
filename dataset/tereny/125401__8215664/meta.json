@@ -1,0 +1,25 @@
+{
+ "teren_id": 8215664,
+ "symbol": "10 MW",
+ "kategoria": "MW",
+ "split": "dev",
+ "parcel_id": "146511_8.0930.1/83",
+ "parcel_share": 0.997,
+ "parcel_zones": [
+  [
+   "10 MW",
+   0.997
+  ],
+  [
+   "107 KD-L",
+   0.003
+  ]
+ ],
+ "uchwala_id": 125401,
+ "plan": "XLI/1142/2012",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego rejonu ulicy Gilarskiej",
+ "data_aktu": "2012-08-30",
+ "obowiazuje_od": "2012-10-26",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2012&book=0&position=6543",
+ "text_file": "dataset/uchwaly/125401.txt"
+}

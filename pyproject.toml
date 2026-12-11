@@ -5,34 +5,25 @@ description = "Multi-agent extraction of planning constraints from Polish local 
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "gdown>=6.5.2",
-    "langchain>=1.5.2",
     "langchain-anthropic>=1.8.0",
+    "langchain-core>=1.9.0",
     "langgraph>=1.2.25",
     "pydantic>=2.14",
     "python-dotenv>=1.2.4",
     "pyyaml>=6.0",
-    "rank-bm25>=0.2.2",
 ]
 
 [project.scripts]
-projekt-nlp = "projekt_nlp:main"
 example = "projekt_nlp.agents.example.graph:main"
-mas = "projekt_nlp.run:main"
-fetch-data = "projekt_nlp.data_loader:main"
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
     "ruff>=0.8",
 ]
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 110

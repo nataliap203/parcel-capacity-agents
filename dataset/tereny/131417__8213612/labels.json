@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 4.0,
+  "max_wysokosc": 25.0,
+  "min_pbc": 25.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "4",
+  "max_wys": "25",
+  "pow_bio": "25",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "1. Przeznaczenie terenu – zabudowa mieszkaniowa wielorodzinna.",
+   "section": "§ 26 ust. 1",
+   "page": 17,
+   "quote_ok": true,
+   "note": "Plan nie rozróżnia dla tego terenu przeznaczenia podstawowego i dopuszczalnego; brak przeznaczenia dopuszczalnego w przepisach szczegółowych."
+  },
+  "intensywnosc_max": {
+   "value": 4.0,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "3) ustala się maksymalną intensywność zabudowy – 4,0, w tym dla części nadziemnej 3,1;",
+   "section": "§ 26 ust. 2 pkt 3",
+   "page": 17,
+   "quote_ok": true,
+   "note": "Łączna maksymalna intensywność 4,0, w tym dla części nadziemnej 3,1."
+  },
+  "max_wysokosc": {
+   "value": 25.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "6) ustala się maksymalną wysokość zabudowy – 25,0 m;",
+   "section": "§ 26 ust. 2 pkt 6",
+   "page": 17,
+   "quote_ok": true,
+   "note": "Dodatkowo obowiązują ograniczenia wysokości od lotniska Chopina według przepisów odrębnych (§ 11 ust. 1, § 26 ust. 4)."
+  },
+  "min_pbc": {
+   "value": 25.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "5) ustala się minimalny udział procentowy powierzchni biologicznie czynnej – 25%;",
+   "section": "§ 26 ust. 2 pkt 5",
+   "page": 17,
+   "quote_ok": true,
+   "note": "W odniesieniu do powierzchni działki budowlanej (§ 8 ust. 1 pkt 2)."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa liczby kondygnacji; wysokość zabudowy jest ustalona wyłącznie w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

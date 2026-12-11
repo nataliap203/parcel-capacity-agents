@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna z usługami",
+  "intensywnosc_max": 1.5,
+  "max_wysokosc": 15.0,
+  "min_pbc": 30.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "1,5",
+  "max_wys": "15",
+  "pow_bio": "30",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe: zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 16 ust. 22 pkt 1 lit. a",
+   "page": 49,
+   "quote_ok": true,
+   "note": "Dopuszczalne: usługi nieuciążliwe bez określenia profilu (§ 16 ust. 22 pkt 1 lit. b). Rozbieżność z ustaleniami ogólnymi: § 4 ust. 1 pkt 12 opisuje MW/U jako tereny zabudowy mieszkaniowej wielorodzinnej i nieuciążliwych usług (równorzędnie), a ustalenia szczegółowe traktują usługi jako przeznaczenie dopuszczalne. Przyjęto zapis szczegółowy. Według § 2 ust. 1 pkt 12 przeznaczenie dopuszczalne to co najwyżej 40%."
+  },
+  "intensywnosc_max": {
+   "value": 1.5,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "wskaźnik maksymalnej intensywności zabudowy działki budowlanej – 1,5",
+   "section": "§ 16 ust. 22 pkt 2 lit. c",
+   "page": 49,
+   "quote_ok": true,
+   "note": "Wskaźnik odnosi się do działki budowlanej; według § 2 ust. 1 pkt 13 liczony jest z kondygnacji naziemnych w obrysie zewnętrznym."
+  },
+  "max_wysokosc": {
+   "value": 15.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalna wysokość zabudowy – 15,0m",
+   "section": "§ 16 ust. 22 pkt 2 lit. d",
+   "page": 49,
+   "quote_ok": true,
+   "note": "Ustalenia szczegółowe nie przewidują wyjątków ani dominant. Sposób pomiaru wysokości: § 2 ust. 1 pkt 17."
+  },
+  "min_pbc": {
+   "value": 30.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny procent powierzchni biologicznie czynnej dla działki budowlanej – 30%",
+   "section": "§ 16 ust. 22 pkt 2 lit. b",
+   "page": 49,
+   "quote_ok": true,
+   "note": "Teren leży w obszarze wspomagającym SPW (§ 16 ust. 22 pkt 3 lit. d). § 6 ust. 1 pkt 2 ustala 60% dla bliżej nieokreślonej „części wybranego obszaru” SPW, a dla pozostałych terenów w SPW odsyła do ustaleń szczegółowych; przyjęto wartość szczegółową 30%. W SPW obowiązuje węższa definicja powierzchni biologicznie czynnej z § 6 ust. 1 pkt 2a (tylko grunt rodzimy, bez tarasów i stropodachów)."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa liczby kondygnacji dla tego terenu ani w ustaleniach szczegółowych, ani w ogólnych; wysokość podano tylko w metrach."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

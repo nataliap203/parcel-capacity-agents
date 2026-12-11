@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa wielorodzinna",
+  "intensywnosc_max": 1.7,
+  "max_wysokosc": 12.0,
+  "min_pbc": 60.0,
+  "max_kondygnacje": null
+ },
+ "miasto_surowe": {
+  "inten_zab": "1,7",
+  "max_wys": "12",
+  "pow_bio": "60",
+  "licz_kond": " "
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe - zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 19 ust. 1 pkt 1",
+   "page": 14,
+   "quote_ok": true,
+   "note": "Przeznaczenie uzupełniające dopuszczone (§ 19 ust. 1 pkt 2): usługi (w szczególności handel lub gastronomia) w formie lokali użytkowych, wyłącznie w parterach lub na kondygnacjach podziemnych budynków. § 19 ust. 2 pkt 8 dopuszcza przebudowę lub rozbudowę istniejących budynków mieszkalnych jednorodzinnych. Wg § 2 pkt 8 i 9 przeznaczenie podstawowe to nie mniej niż 65%, a uzupełniające nie więcej niż 35% powierzchni użytkowej budynków na działce."
+  },
+  "intensywnosc_max": {
+   "value": 1.7,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksymalną 1,7, w tym dla zabudowy nadziemnej: 1,2",
+   "section": "§ 19 ust. 2 pkt 1 lit. a",
+   "page": 14,
+   "quote_ok": true,
+   "note": "Wskaźnik łączny 1,7, w tym dla zabudowy nadziemnej 1,2. Wg § 11 ust. 1 pkt 1 intensywność to powierzchnia całkowita zabudowy w odniesieniu do powierzchni działki budowlanej."
+  },
+  "max_wysokosc": {
+   "value": 12.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalną wysokość zabudowy: 12,0 m",
+   "section": "§ 19 ust. 2 pkt 5",
+   "page": 14,
+   "quote_ok": true,
+   "note": null
+  },
+  "min_pbc": {
+   "value": 60.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny udział procentowy powierzchni biologicznie czynnej: 60%",
+   "section": "§ 19 ust. 2 pkt 2",
+   "page": 14,
+   "quote_ok": true,
+   "note": "W odniesieniu do powierzchni działki budowlanej (§ 6 ust. 1, § 11 ust. 2)."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan określa wysokość zabudowy wyłącznie w metrach; nie ustala maksymalnej liczby kondygnacji."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}

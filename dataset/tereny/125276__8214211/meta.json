@@ -1,0 +1,25 @@
+{
+ "teren_id": 8214211,
+ "symbol": "20 MW/U",
+ "kategoria": "MU",
+ "split": "test",
+ "parcel_id": "146519_8.0302.6",
+ "parcel_share": 0.972,
+ "parcel_zones": [
+  [
+   "20 MW/U",
+   0.972
+  ],
+  [
+   "7 KD-L",
+   0.028
+  ]
+ ],
+ "uchwala_id": 125276,
+ "plan": "XXXIII/795/2012",
+ "plan_title": "Miejscowy plan zagospodarowania przestrzennego terenu „Żoliborza Powązki”",
+ "data_aktu": "2012-03-08",
+ "obowiazuje_od": "2012-05-17",
+ "pdf_url": "https://edziennik.mazowieckie.pl/GetActPdf.ashx?year=2012&book=0&position=3344",
+ "text_file": "dataset/uchwaly/125276.txt"
+}

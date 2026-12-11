@@ -1,0 +1,76 @@
+{
+ "miasto": {
+  "przeznaczenie": "zabudowa mieszkaniowa wielorodzinna z usługami",
+  "intensywnosc_max": 1.8,
+  "max_wysokosc": 12.0,
+  "min_pbc": 25.0,
+  "max_kondygnacje": 4.0
+ },
+ "miasto_surowe": {
+  "inten_zab": "1,8",
+  "max_wys": "12",
+  "pow_bio": "25",
+  "licz_kond": "4"
+ },
+ "z_uchwaly": {
+  "przeznaczenie": {
+   "value": null,
+   "value_text": "zabudowa mieszkaniowa wielorodzinna",
+   "unit": null,
+   "status": "verified",
+   "quote": "podstawowe - zabudowa mieszkaniowa wielorodzinna",
+   "section": "§ 56 ust. 1 pkt 1",
+   "page": 33,
+   "quote_ok": true,
+   "note": "Przeznaczenie uzupełniające nakazane, tj. obowiązkowe (§ 56 ust. 1 pkt 2): usługi nieuciążliwe w formie lokali użytkowych realizowanych w budynkach mieszkalnych, zlokalizowane w parterach. Wg § 2 pkt 5 i 6 przeznaczenie podstawowe to nie mniej niż 65%, a uzupełniające nie więcej niż 35% powierzchni użytkowej wszystkich budynków na działce. Teren w rejonie pierzei usługowych Traktu Brzeskiego (§ 56 ust. 6): nakaz lokali użytkowych co najmniej w parterach budynków frontowych (§ 9 ust. 12 pkt 1). Zakaz rozbudowy lub nadbudowy istniejących budynków mieszkalnych jednorodzinnych, dopuszczona przebudowa lub remont (§ 56 ust. 5). Zakaz usług motoryzacji (§ 11 ust. 1 pkt 2)."
+  },
+  "intensywnosc_max": {
+   "value": 1.2,
+   "value_text": null,
+   "unit": "wskaznik",
+   "status": "verified",
+   "quote": "maksymalną intensywność zabudowy: 1,2",
+   "section": "§ 56 ust. 2 pkt 1",
+   "page": 33,
+   "quote_ok": true,
+   "note": "Wg § 9 ust. 1 pkt 1 wskaźnik liczony jako stosunek powierzchni całkowitej wszystkich kondygnacji nadziemnych wszystkich budynków na działce do powierzchni działki."
+  },
+  "max_wysokosc": {
+   "value": 12.0,
+   "value_text": null,
+   "unit": "m",
+   "status": "verified",
+   "quote": "maksymalną wysokość zabudowy: 12,0 m",
+   "section": "§ 56 ust. 2 pkt 4",
+   "page": 33,
+   "quote_ok": true,
+   "note": "W rejonie pierzei usługowych Traktu Brzeskiego (§ 56 ust. 6) obowiązuje dodatkowo minimalna wysokość budynków 8,0 m (§ 9 ust. 12 pkt 2)."
+  },
+  "min_pbc": {
+   "value": 25.0,
+   "value_text": null,
+   "unit": "%",
+   "status": "verified",
+   "quote": "minimalny udział procentowy powierzchni biologicznie czynnej w odniesieniu do powierzchni działki:\n25%",
+   "section": "§ 56 ust. 2 pkt 2",
+   "page": 33,
+   "quote_ok": true,
+   "note": "Wg § 9 ust. 2 wskaźnik nie dotyczy przebudowy lub nadbudowy istniejących budynków o przeznaczeniu zgodnym z planem na działkach o mniejszej powierzchni biologicznie czynnej."
+  },
+  "max_kondygnacje": {
+   "value": null,
+   "value_text": null,
+   "unit": null,
+   "status": "missing",
+   "quote": null,
+   "section": null,
+   "page": null,
+   "quote_ok": null,
+   "note": "Plan nie określa maksymalnej liczby kondygnacji. W rejonie pierzei usługowych Traktu Brzeskiego ustalono jedynie minimalną liczbę kondygnacji: 2 (§ 9 ust. 12 pkt 2)."
+  }
+ },
+ "z_uchwaly_zrodlo": {
+  "model": "anthropic:claude-fable-5-2",
+  "uwaga": "preanotacja modelem; cytaty sprawdzone kodem, wartości NIE zweryfikowane przez człowieka"
+ }
+}
