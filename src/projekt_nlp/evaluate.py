@@ -8,6 +8,15 @@ Per parameter, "has a value" means a status other than `missing`:
 - FP: the agent gave a value that is not a TP: wrong value, wrong §, or a value where the label says `missing`,
 - FN: the label has a value that the agent did not get as a TP: `missing`, wrong value or wrong §.
 A wrong value is therefore both an FP and an FN. precision = TP / (TP + FP), recall = TP / (TP + FN).
+
+The strict variant above is the main metric. `compare(..., require_section=False)` gives the second one,
+which looks at the value only: the § in the labels was written by a model and nobody has checked it, so
+an answer with the right value and a differently written § may be a mistake of the label, not of the agent.
+Comparing the two shows how many errors are wrong numbers and how many only wrong §.
+
+`status_ok` of max_kondygnacje deserves its own report (`rates(rows, "max_kondygnacje")`): in 15 of 20
+terrains the right answer is "missing", so it shows whether the agent invents values, which precision
+and recall do not see (a correct `missing` is neither TP, FP nor FN).
 """
 
 import math
@@ -28,7 +37,10 @@ class Row:
     status_ok: bool  # both give a value or both say `missing` (verified/inferred/conflicting are alike)
     paragraf_ok: bool  # same § (and ustęp, when the label gives one)
     zgodne_z_miastem: bool  # the value agrees with the one in the city's data
-    sporny_teren: bool  # the city and the resolution give different numbers for this terrain
+    sporny_teren: (
+        bool  # the city and the resolution give different numbers for some parameter of this terrain
+    )
+    sporny_parametr: bool  # ... for this parameter (numbers only; przeznaczenie is a text category)
     tp: bool
     fp: bool
     fn: bool
@@ -84,16 +96,18 @@ def _same_as_city(predicted: float | str | None, city: float | str | None) -> bo
 def is_contested(labels: dict) -> bool:
     """The city and the resolution both give a number for some parameter, and the numbers differ.
     (A number only in the resolution, e.g. kondygnacje, is not a dispute.)"""
-    for parameter in PARAMETERS:
-        city, label = labels["miasto"][parameter], labels["z_uchwaly"][parameter]["value"]
-        if city is not None and label is not None and not _same_value(city, label):
-            return True
-    return False
+    return any(_contested_parameter(labels, parameter) for parameter in PARAMETERS)
 
 
-def compare(constraints: list[Constraint], labels: dict) -> list[Row]:
+def _contested_parameter(labels: dict, parameter: Parameter) -> bool:
+    city, label = labels["miasto"][parameter], labels["z_uchwaly"][parameter]["value"]
+    return city is not None and label is not None and not _same_value(city, label)
+
+
+def compare(constraints: list[Constraint], labels: dict, require_section: bool = True) -> list[Row]:
     """One row per parameter. A parameter the answer leaves out counts as `missing`.
-    Two constraints for one parameter are an error, not something to resolve silently."""
+    Two constraints for one parameter are an error, not something to resolve silently.
+    With `require_section=False` a TP needs the right value only, not the right § (see the module docstring)."""
     answer: dict[Parameter, Constraint] = {}
     for constraint in constraints:
         if constraint.parameter in answer:
@@ -111,7 +125,7 @@ def compare(constraints: list[Constraint], labels: dict) -> list[Row]:
         paragraf_ok = _same_section(predicted.section, label["section"])
         gave_value = predicted.status != "missing"
         label_has_value = label["status"] != "missing"
-        tp = gave_value and label_has_value and wartosc_ok and paragraf_ok
+        tp = gave_value and label_has_value and wartosc_ok and (paragraf_ok or not require_section)
         rows.append(
             Row(
                 parametr=parameter,
@@ -120,6 +134,7 @@ def compare(constraints: list[Constraint], labels: dict) -> list[Row]:
                 paragraf_ok=paragraf_ok,
                 zgodne_z_miastem=_same_as_city(_value(predicted), labels["miasto"][parameter]),
                 sporny_teren=contested,
+                sporny_parametr=_contested_parameter(labels, parameter),
                 tp=tp,
                 fp=gave_value and not tp,
                 fn=label_has_value and not tp,
@@ -128,8 +143,10 @@ def compare(constraints: list[Constraint], labels: dict) -> list[Row]:
     return rows
 
 
-def rates(rows: list[Row]) -> dict[str, float]:
-    """Share of rows with True, per column."""
+def rates(rows: list[Row], parametr: Parameter | None = None) -> dict[str, float]:
+    """Share of rows with True, per column; for one parameter when `parametr` is given."""
+    if parametr is not None:
+        rows = [row for row in rows if row.parametr == parametr]
     return {column: sum(getattr(row, column) for row in rows) / len(rows) for column in RATE_COLUMNS}
 
 

@@ -193,7 +193,61 @@ def test_duplicate_parameters_are_an_error():
 
 def test_rates():
     rows = [
-        Row("min_pbc", True, False, True, True, False, True, False, False),
-        Row("min_pbc", True, True, True, False, False, True, False, False),
+        Row("min_pbc", True, False, True, True, False, False, True, False, False),
+        Row("min_pbc", True, True, True, False, False, False, True, False, False),
+        Row("max_kondygnacje", True, True, True, True, False, False, True, False, False),
     ]
-    assert rates(rows) == {"wartosc_ok": 1.0, "status_ok": 0.5, "paragraf_ok": 1.0, "zgodne_z_miastem": 0.5}
+    assert rates(rows[:2]) == {
+        "wartosc_ok": 1.0,
+        "status_ok": 0.5,
+        "paragraf_ok": 1.0,
+        "zgodne_z_miastem": 0.5,
+    }
+    assert rates(rows, "max_kondygnacje")["status_ok"] == 1.0
+    assert rates(rows, "min_pbc")["status_ok"] == 0.5
+
+
+def test_value_only_variant_ignores_the_section():
+    case_id = "131594__8213989"
+    labels = load_labels(case_id)
+    answer = [
+        c.model_copy(update={"section": "§ 99"}) if c.parameter == "min_pbc" else c
+        for c in answer_from(labels)
+    ]
+    strict = row(compare(answer, labels), "min_pbc")
+    lenient = row(compare(answer, labels, require_section=False), "min_pbc")
+    assert not strict.paragraf_ok and not lenient.paragraf_ok  # the column still tells the truth
+    assert (strict.tp, strict.fp, strict.fn) == (False, True, True)
+    assert (lenient.tp, lenient.fp, lenient.fn) == (True, False, False)
+    # a wrong value stays wrong in both variants
+    wrong = [
+        c.model_copy(update={"value": 40.0}) if c.parameter == "min_pbc" else c for c in answer_from(labels)
+    ]
+    assert row(compare(wrong, labels, require_section=False), "min_pbc").tp is False
+
+
+def test_value_only_precision_recall_is_not_lower_than_strict():
+    rows_strict, rows_value = [], []
+    for case_id in CASES:
+        labels = load_labels(case_id)
+        answer = [c.model_copy(update={"section": "§ 99"}) if c.section else c for c in answer_from(labels)]
+        rows_strict += compare(answer, labels)
+        rows_value += compare(answer, labels, require_section=False)
+    assert precision_recall(rows_strict)["wszystkie"] == Score(0.0, 0.0)
+    assert precision_recall(rows_value)["wszystkie"] == Score(1.0, 1.0)
+
+
+def test_contested_parameter_is_flagged_per_parameter():
+    # B.32.MWU: only intensywnosc_max is contested, wysokosc and PBC agree in both sources.
+    flags = {r.parametr: r.sporny_parametr for r in rows_for("130247__8196225")}
+    assert flags == {
+        "przeznaczenie": False,
+        "intensywnosc_max": True,
+        "max_wysokosc": False,
+        "min_pbc": False,
+        "max_kondygnacje": False,  # the city has 4, the resolution has none: not two different numbers
+    }
+    assert all(r.sporny_teren for r in rows_for("130247__8196225"))
+    # so the agreeing parameters of a contested terrain can still be reported
+    rows = [r for case_id in CASES for r in rows_for(case_id) if not r.sporny_parametr]
+    assert len(rows) == 100 - 4

@@ -16,6 +16,12 @@ class ModelConfig(Section):
     name: str
     max_tokens: int = Field(gt=0)
     temperature: float | None = Field(default=None, ge=0)
+    price_input_per_mtok: float = Field(ge=0)  # USD per million input tokens
+    price_output_per_mtok: float = Field(ge=0)  # USD per million output tokens
+
+    def cost_usd(self, input_tokens: int, output_tokens: int) -> float:
+        """Cost of one run, for RunTrace.cost_usd."""
+        return (input_tokens * self.price_input_per_mtok + output_tokens * self.price_output_per_mtok) / 1e6
 
 
 class Config(Section):

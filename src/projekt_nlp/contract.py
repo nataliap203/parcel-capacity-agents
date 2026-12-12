@@ -92,7 +92,10 @@ class Feedback(BaseModel):
 
 
 class Report(BaseModel):
-    """Result for one terrain: the constraints before and after the critic, so that H2 can be counted."""
+    """Result for one terrain: the constraints before and after the critic, so that H2 can be counted.
+
+    Strategy B has no critic: there `constraints_before_critic` is a copy of `constraints`. Leave B out
+    when counting what the critic changed (H2), or it would show a critic that changes nothing."""
 
     model_config = ConfigDict(extra="forbid")
 

@@ -1,5 +1,8 @@
 model:
   name: "anthropic:claude-sonnet-5-5"
   max_tokens: 4096
+  # USD per million tokens, from the Anthropic price list (checked 2026-11-03). Update with the model.
+  price_input_per_mtok: 2.00
+  price_output_per_mtok: 10.00
 
 max_critic_iterations: 2
