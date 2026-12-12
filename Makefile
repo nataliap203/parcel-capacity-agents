@@ -1,4 +1,4 @@
-.PHONY: help install test lint format check example paragraphs
+.PHONY: help install test lint format check example paragraphs fragments
 
 help:  ## Show available targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-12s %s\n", $$1, $$2}'
@@ -26,3 +26,6 @@ example:  ## Run the example graph (needs ANTHROPIC_API_KEY)
 CASE ?= 125276__8214143
 paragraphs:  ## Print parsed units: make paragraphs [CASE=<case_id>] [PAR=<nr §>]
 	uv run python -m projekt_nlp.tools.paragraphs $(CASE) $(if $(PAR),--par $(PAR))
+
+fragments:  ## Print fragments chosen for a terrain: make fragments [CASE=<case_id>] [FULL=1]
+	uv run python -m projekt_nlp.tools.retrieval $(CASE) $(if $(FULL),--full)
