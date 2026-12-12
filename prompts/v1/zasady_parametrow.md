@@ -10,6 +10,10 @@ Dla wskazanego terenu odczytaj pięć parametrów. Używaj wyłącznie tekstu uc
 - `min_pbc` – minimalny udział powierzchni biologicznie czynnej w procentach powierzchni działki lub terenu (np. 25). Jeśli plan podaje wartość jako ułamek (0,25), przelicz na procenty i napisz o tym w `note`.
 - `max_kondygnacje` – maksymalna liczba kondygnacji nadziemnych jako liczba (np. 4). Gdy plan podaje kondygnacje razem z poddaszem użytkowym, podaj samą liczbę kondygnacji i opisz poddasze w `note`. Nie wyliczaj kondygnacji z wysokości.
 
+### Format liczb
+
+Każdą liczbę (`value`) zapisz jako liczbę JSON z kropką dziesiętną, np. `2.2`, a nie jako tekst ani z przecinkiem (`"2,2"`). Tekst w `value_text` jest tylko dla przeznaczenia. Każdy parametr występuje w odpowiedzi dokładnie raz.
+
 ### Gdzie szukać
 
 - Ustalenia szczegółowe dla terenu (`scope`: `szczegolowe`) to paragraf dotyczący symbolu tego terenu.
