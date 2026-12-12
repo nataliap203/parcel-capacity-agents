@@ -61,6 +61,9 @@ class Constraint(BaseModel):
             raise ValueError(
                 f"{self.parameter} needs a numeric value in {UNITS[self.parameter]} and no value_text"
             )
+        # A share of the plot: above 100% is an extraction error (e.g. 250 for 25), so the model is asked to fix it.
+        if self.parameter == "min_pbc" and self.value > 100:
+            raise ValueError(f"min_pbc is a percentage and must be between 0 and 100, got {self.value:g}")
         return self
 
 

@@ -50,6 +50,16 @@ Ustawienia są w [config.yaml](config.yaml) i walidowane w [config.py](src/proje
 
 **Ograniczenie powtarzalności.** Chcieliśmy `temperature: 0`, ale `claude-sonnet-5-5` nie przyjmuje innej wartości niż domyślna (`langchain-anthropic` zgłasza `ValueError`). Dlatego `model.temperature` to `null`, a wyniki mogą różnić się między powtórzeniami tego samego przypadku. Benchmark powtarza przypadki (`RunTrace.repetition`), żeby to zmierzyć.
 
+## Kalkulator PUM
+
+[calculator.py](src/projekt_nlp/tools/calculator.py) liczy PUM dla 1000 m² działki wg § 3.5 dokumentacji: `A_z = A × (1 − PBC)`, `n = min(⌊H / h_k⌋, n_max)`, `P_c = min(A × I_max, A_z × n)`, `PUM = P_c × k_PUM`. Pole `ograniczenie` mówi, które z dwóch ograniczeń (intensywność albo wysokość z PBC) zadziałało jako pierwsze. Przy remisie wskazuje intensywność. Założenia kalkulatora (m.in. brak `w_z`) wracają w `zalozenia`.
+
+Decyzje projektowe, które warto dopisać do założeń w § 3.5 dokumentacji:
+
+1. **Wysokość i kondygnacje zastępują się wzajemnie.** Wysokość `missing` lub `conflicting` przy podanych kondygnacjach daje `n = n_max`. Kondygnacje `missing` lub `conflicting` przy podanej wysokości dają `n = ⌊H / h_k⌋`. Gdy żadna z tych wartości nie jest pewna, wynik to `None`. Intensywność `missing` lub `conflicting` zawsze daje `None`, bo nie ma czym jej zastąpić. W `zalozenia` jest wpis, której wartości użyto (np. „Wysokość: sprzeczna, użyto liczby kondygnacji z planu”), a Agent Raportu przekazuje to człowiekowi.
+2. **PBC poza zakresem 0–100% daje `None`, nie obcięcie.** Taka wartość to błąd ekstrakcji (np. 250 zamiast 25), a obcięcie do 100% dałoby wiarygodnie wyglądające PUM = 0. Wynik zawiera `brakuje = [min_pbc]` i wpis „PBC poza zakresem 0–100%”. PBC = 100 jest poprawne i daje PUM = 0. Wartość > 100 odrzuca już `Constraint`, więc `structured()` odsyła ją modelowi do poprawki. Kalkulator zostaje drugą linią obrony.
+3. **Tolerancja `1e-9` przed zaokrągleniem w dół** w `⌊H / h_k⌋`: 12 m / 3 m = 4, ale 10,5 m / 3 m = 3 i 11,99 m / 3 m = 3. Wysokość mniejsza niż jedna kondygnacja daje `n = 0`, PUM = 0 i ostrzeżenie.
+
 ## Dataset
 
 [Dataset](dataset/README.md) zawiera 20 terenów z 10 planów i podział na 6 przypadków dev oraz 14 test. `labels.json` trafia wyłącznie do benchmarku. Etykiety pochodzą z danych miasta i preanotacji modelu, a ręczna weryfikacja pozostaje w toku.
