@@ -12,7 +12,7 @@ Zwróć decyzję (`decisions`) dla każdego z pięciu parametrów, po jednej na 
 - `status` – status, jaki ten parametr powinien mieć po twojej ocenie (`verified`, `inferred`, `conflicting`, `missing`),
 - `kind` i `message` – tylko gdy zgłaszasz uwagę. `kind` to rodzaj problemu, a `message` to krótki komunikat, co poprawić i gdzie w tekście to znaleźć. Gdy nie masz uwag, pomiń oba pola.
 
-Nie podawaj nowych wartości. Nie poprawiasz `value`, `value_text`, `quote` ani `section`. Wskazujesz tylko, co jest nie tak, a poprawia ekstraktor.
+Nie podawaj nowych wartości. Nie poprawiasz `value`, `value_text`, `quote` ani `section`. Wskazujesz tylko, co jest nie tak.
 
 Parametru ze statusem `missing` nie możesz zmienić na inny status. Jeśli uważasz, że wartość jest w tekście, zostaw `missing` i zgłoś uwagę `pominiety_wyjatek` ze wskazaniem miejsca w tekście.
 

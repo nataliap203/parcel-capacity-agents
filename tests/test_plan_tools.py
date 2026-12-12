@@ -1,16 +1,27 @@
+from dataclasses import replace
+from functools import partial
+
 import pytest
 
 from projekt_nlp.config import load_config
-from projekt_nlp.dataset import load_case
+from projekt_nlp.dataset import iter_cases, load_case
+from projekt_nlp.tools import plan_tools
 from projekt_nlp.tools.paragraphs import Unit
 from projekt_nlp.tools.plan_tools import (
     TRUNCATED,
     PlanIndex,
-    paragraf,
+    make_tools,
     plan_index,
-    szukaj,
-    znajdz_teren,
+    seed_keys,
+    units_for_keys,
 )
+from projekt_nlp.tools.retrieval import fragments_for
+
+LIMIT = load_config().narzedzia.max_tool_output_chars
+# The tools take the limit from the caller; the tests use the one from config.yaml unless they pass their own.
+znajdz_teren = partial(plan_tools.znajdz_teren, max_chars=LIMIT)
+szukaj = partial(plan_tools.szukaj, max_chars=LIMIT)
+paragraf = partial(plan_tools.paragraf, max_chars=LIMIT)
 
 DETAILED = "Rozdział 2. Ustalenia szczegółowe dla terenów"
 CASE = load_case("125276__8214211")  # any case: the synthetic index only needs a Case object
@@ -119,11 +130,76 @@ def test_one_ustep_longer_than_the_limit_is_cut_hard():
     assert out.endswith(TRUNCATED) and out.count("y") < 100
 
 
-def test_default_limit_comes_from_the_config():
-    limit = load_config().narzedzia.max_tool_output_chars
-    out = paragraf(index([unit("1", str(i), "z" * 1000) for i in range(1, 30)]), "1")
-    assert out.endswith(TRUNCATED)
-    assert len(out.removesuffix("\n\n" + TRUNCATED)) <= limit
+def test_plan_tools_do_not_read_the_config_themselves():
+    assert not hasattr(plan_tools, "load_config")  # the limit is passed in, no YAML read per call
+
+
+def cfg_with_limit(limit):
+    base = load_config()
+    return base.model_copy(
+        update={"narzedzia": base.narzedzia.model_copy(update={"max_tool_output_chars": limit})}
+    )
+
+
+def test_make_tools_returns_the_three_tools_with_polish_descriptions():
+    tools = {t.name: t for t in make_tools(IDX, load_config())}
+    assert list(tools) == ["znajdz_teren", "szukaj", "paragraf"]
+    assert all(len(t.description) > 40 for t in tools.values())
+    assert "Zacznij od tego narzędzia" in tools["znajdz_teren"].description
+    assert "odsyła" in tools["paragraf"].description
+
+
+def test_make_tools_run_the_functions():
+    tools = {t.name: t for t in make_tools(IDX, load_config())}
+    assert tools["znajdz_teren"].invoke({"symbol": "24MW"}) == znajdz_teren(IDX, "24 MW")
+    assert (
+        tools["szukaj"].invoke({"zapytanie": "powierzchnia biologicznie czynna", "k": 1}).startswith("[§ 17a")
+    )
+    assert tools["paragraf"].invoke({"numer": "16 ust. 26"}).startswith("[§ 16 ust. 26")
+    assert tools["paragraf"].invoke({"numer": "99"}) == "Nie ma § 99. Uchwała ma § 1–22."
+
+
+def test_make_tools_use_the_limit_from_the_given_config():
+    many = index([unit("1", str(i), "z" * 1000) for i in range(1, 30)])
+    small = {t.name: t for t in make_tools(many, cfg_with_limit(2500))}
+    out = small["paragraf"].invoke({"numer": "1"})
+    assert out.endswith(TRUNCATED) and len(out.removesuffix("\n\n" + TRUNCATED)) <= 2500
+    big = {t.name: t for t in make_tools(many, cfg_with_limit(100_000))}
+    assert not big["paragraf"].invoke({"numer": "1"}).endswith(TRUNCATED)
+
+
+def test_seed_keys_are_exact_to_the_ustep():
+    units = [
+        unit("1", None, "Ilekroć w uchwale"),
+        unit("16", None, "Ustalenia dla terenów", 7, DETAILED),
+        unit("16", "1", "1. Dla terenu 5MW ustala się 25 m.", 7, DETAILED),
+        unit("16", "2", "2. Dla terenu 24MW ustala się 2,2.", 8, DETAILED),
+    ]
+    idx = PlanIndex(case=replace(CASE, symbol="24 MW"), units=units, joined_text="")
+    keys = seed_keys(idx, 3)
+    assert ("16", "2") in keys and ("16", "1") not in keys
+    assert [u.tekst for u in units_for_keys(idx, keys)] == [
+        u.tekst for u in units if (u.paragraf, u.ustep) in set(keys)
+    ]
+
+
+def test_seed_of_a_shared_paragraph_leaves_out_other_terrains():
+    """§ 16 of 125276 holds 34 ustępy of many terrains; 24 MW must get only its own, not the whole §."""
+    idx = plan_index("125276__8214143")
+    keys = seed_keys(idx, load_config().retrieval.top_k)
+    assert ("16", "26") in keys
+    assert ("16", "25") not in keys and ("16", "1") not in keys
+    assert len([k for k in keys if k[0] == "16"]) < 5
+    # rebuilding from the keys gives back exactly what fragments_for chose, not the whole §
+    rebuilt = units_for_keys(idx, keys)
+    assert rebuilt == fragments_for(idx.case, load_config().retrieval.top_k)
+
+
+def test_seed_keys_identify_one_unit_each_in_every_case():
+    for case in iter_cases():
+        idx = plan_index(case.case_id)
+        keys = seed_keys(idx, load_config().retrieval.top_k)
+        assert len(units_for_keys(idx, keys)) == len(keys), case.case_id  # no key matches two units
 
 
 def test_plan_index_on_real_data_is_cached_and_consistent():
