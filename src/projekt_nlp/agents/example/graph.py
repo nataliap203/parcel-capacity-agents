@@ -7,8 +7,9 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.tracers.langchain import wait_for_all_tracers
 from langgraph.graph import END, START, StateGraph
 
-from projekt_nlp.agents.example.state import UNITS, Extraction, RunState
+from projekt_nlp.agents.example.state import RunState
 from projekt_nlp.config import Config, load_config
+from projekt_nlp.contract import UNITS, Extraction
 
 SAMPLE_TEXT = """\
 § 12. 1. Dla terenu oznaczonego na rysunku planu symbolem 1MW ustala się przeznaczenie
@@ -16,16 +17,18 @@ pod zabudowę mieszkaniową wielorodzinną.
 2. Dla terenu, o którym mowa w ust. 1, ustala się:
 1) maksymalną wysokość zabudowy: 25 m;
 2) maksymalną intensywność zabudowy: 2,5;
-3) maksymalną powierzchnię zabudowy: 40% powierzchni działki budowlanej;
+3) maksymalną liczbę kondygnacji nadziemnych: 8;
 4) minimalny udział powierzchni biologicznie czynnej: 25% powierzchni działki budowlanej.
 """
 
 PROMPT = """Jesteś ekspertem od miejscowych planów zagospodarowania przestrzennego.
 Wyodrębnij z poniższego fragmentu uchwały wszystkie parametry planistyczne dla strefy 1MW.
 Dla każdego parametru podaj dosłowny cytat (quote) i odwołanie do paragrafu (section),
-np. "§ 12 ust. 2 pkt 1". W polu value podaj opis przeznaczenia albo samą liczbę dla pozostałych parametrów.
-Powierzchnie i PBC podawaj w %, wysokość w m, intensywność jako wskaźnik.
-Wypisz tylko parametry obecne w tekście.
+np. "§ 12 ust. 2 pkt 1". Dla przeznaczenia wypełnij value_text (opis), dla pozostałych parametrów value (liczba).
+PBC podawaj w %, wysokość w m, intensywność jako wskaźnik, kondygnacje jako liczbę.
+Parametry: przeznaczenie, intensywnosc_max, max_wysokosc, min_pbc, max_kondygnacje.
+Status: verified, gdy wartość wprost wynika z cytatu; missing, gdy tekst jej nie podaje (wtedy bez value, value_text, quote i section).
+Pole scope: ogolne albo szczegolowe.
 
 {text}"""
 
@@ -75,7 +78,7 @@ def build_graph(cfg: Config, break_quote: bool = False):
         text = _norm(state.text)
         reviewed, feedback = [], {}
         for parameter, constraint in latest.items():
-            if _norm(constraint.quote) in text:
+            if constraint.status == "missing" or _norm(constraint.quote) in text:
                 reviewed.append(constraint)
             else:
                 feedback[parameter] = f"cytat nie występuje w uchwale: {constraint.quote!r}"
@@ -126,7 +129,10 @@ def main() -> None:
     print()
     for constraint in state.reviewed:
         unit = UNITS.get(constraint.parameter, "")
-        print(f"{constraint.parameter:<18} {constraint.value!s:>8} {unit:<10} verified  {constraint.section}")
+        value = constraint.value if constraint.value is not None else constraint.value_text
+        print(
+            f"{constraint.parameter:<18} {value!s:>8} {unit:<12} {constraint.status:<10} {constraint.section}"
+        )
     print(f"\nCritic passes: {state.iteration}, open feedback: {len(state.feedback)}, tokens: {state.tokens}")
 
 
