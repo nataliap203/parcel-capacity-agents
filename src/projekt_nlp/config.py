@@ -31,6 +31,7 @@ class RetrievalConfig(Section):
 class LlmConfig(Section):
     max_retries: int = Field(ge=0)  # retries after a validation error of the answer
     api_retries: int = Field(ge=0)  # retries after an API error
+    force_answer_tool: bool  # force `odpowiedz` with tool_choice once the tool budget is used up
 
 
 class MaxToolCalls(Section):

@@ -20,6 +20,10 @@ retrieval:
 llm:
   max_retries: 2  # ponowienia po błędzie walidacji odpowiedzi (np. zły JSON, naruszony kontrakt)
   api_retries: 4  # ponowienia po błędzie API (limity, timeouty, 5xx)
+  # Po wyczerpaniu limitu narzędzi wymuszać odpowiedz przez tool_choice. claude-sonnet-5-5 tego nie
+  # obsługuje (HTTP 400: type "tool" and "any" are not supported for this model, sprawdzone 2026-12-12),
+  # więc zamiast tego idzie wiadomość "Limit narzędzi wyczerpany, wywołaj odpowiedz".
+  force_answer_tool: false
 
 narzedzia:  # agenci z narzędziami: B (baseline), Agent Źródeł i Agent Raportu
   max_tool_output_chars: 8000
