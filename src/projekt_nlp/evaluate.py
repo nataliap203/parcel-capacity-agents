@@ -1,24 +1,43 @@
-"""Compare extracted constraints with labels.json: one row per parameter."""
+"""Compare extracted constraints with labels.json: one row per parameter, then precision and recall.
+
+All five parameters are critical for H1 (a wrong or missing one makes the screening of a parcel
+unreliable), so there is no separate split into critical and other parameters.
+
+Per parameter, "has a value" means a status other than `missing`:
+- TP: the agent gave a value, and both the value and the § agree with the label,
+- FP: the agent gave a value that is not a TP: wrong value, wrong §, or a value where the label says `missing`,
+- FN: the label has a value that the agent did not get as a TP: `missing`, wrong value or wrong §.
+A wrong value is therefore both an FP and an FN. precision = TP / (TP + FP), recall = TP / (TP + FN).
+"""
 
 import math
 import re
-from dataclasses import dataclass, fields
-from typing import get_args
+from dataclasses import dataclass
 
-from projekt_nlp.contract import Constraint, Parameter
+from projekt_nlp.contract import PARAMETERS, Constraint, Parameter
 from projekt_nlp.tools.verify import normalize
 
 SECTION = re.compile(r"§\s*(\d+[a-z]?)(?:\s*ust\.\s*(\d+))?")
-PARAMETERS: tuple[Parameter, ...] = get_args(Parameter)
+RATE_COLUMNS = ("wartosc_ok", "status_ok", "paragraf_ok", "zgodne_z_miastem")
 
 
 @dataclass(frozen=True)
 class Row:
     parametr: Parameter
     wartosc_ok: bool  # the value is the one in the label (both absent counts as equal)
-    status_ok: bool  # same status as in the label
+    status_ok: bool  # both give a value or both say `missing` (verified/inferred/conflicting are alike)
     paragraf_ok: bool  # same § (and ustęp, when the label gives one)
     zgodne_z_miastem: bool  # the value agrees with the one in the city's data
+    sporny_teren: bool  # the city and the resolution give different numbers for this terrain
+    tp: bool
+    fp: bool
+    fn: bool
+
+
+@dataclass(frozen=True)
+class Score:
+    precision: float | None  # None when the denominator is 0
+    recall: float | None
 
 
 def _value(constraint: Constraint) -> float | str | None:
@@ -62,21 +81,48 @@ def _same_as_city(predicted: float | str | None, city: float | str | None) -> bo
     return _same_value(predicted, city)
 
 
+def is_contested(labels: dict) -> bool:
+    """The city and the resolution both give a number for some parameter, and the numbers differ.
+    (A number only in the resolution, e.g. kondygnacje, is not a dispute.)"""
+    for parameter in PARAMETERS:
+        city, label = labels["miasto"][parameter], labels["z_uchwaly"][parameter]["value"]
+        if city is not None and label is not None and not _same_value(city, label):
+            return True
+    return False
+
+
 def compare(constraints: list[Constraint], labels: dict) -> list[Row]:
-    """One row per parameter. A parameter the answer leaves out counts as `missing`."""
-    answer = {constraint.parameter: constraint for constraint in constraints}
+    """One row per parameter. A parameter the answer leaves out counts as `missing`.
+    Two constraints for one parameter are an error, not something to resolve silently."""
+    answer: dict[Parameter, Constraint] = {}
+    for constraint in constraints:
+        if constraint.parameter in answer:
+            raise ValueError(f"parameter {constraint.parameter} occurs more than once")
+        answer[constraint.parameter] = constraint
+
+    contested = is_contested(labels)
     rows = []
     for parameter in PARAMETERS:
         predicted = answer.get(parameter) or Constraint(parameter=parameter, status="missing")
         label = labels["z_uchwaly"][parameter]
         expected = label["value"] if label["value"] is not None else label["value_text"]
+
+        wartosc_ok = _same_value(_value(predicted), expected)
+        paragraf_ok = _same_section(predicted.section, label["section"])
+        gave_value = predicted.status != "missing"
+        label_has_value = label["status"] != "missing"
+        tp = gave_value and label_has_value and wartosc_ok and paragraf_ok
         rows.append(
             Row(
                 parametr=parameter,
-                wartosc_ok=_same_value(_value(predicted), expected),
-                status_ok=predicted.status == label["status"],
-                paragraf_ok=_same_section(predicted.section, label["section"]),
+                wartosc_ok=wartosc_ok,
+                status_ok=gave_value == label_has_value,
+                paragraf_ok=paragraf_ok,
                 zgodne_z_miastem=_same_as_city(_value(predicted), labels["miasto"][parameter]),
+                sporny_teren=contested,
+                tp=tp,
+                fp=gave_value and not tp,
+                fn=label_has_value and not tp,
             )
         )
     return rows
@@ -84,5 +130,18 @@ def compare(constraints: list[Constraint], labels: dict) -> list[Row]:
 
 def rates(rows: list[Row]) -> dict[str, float]:
     """Share of rows with True, per column."""
-    columns = [field.name for field in fields(Row) if field.name != "parametr"]
-    return {column: sum(getattr(row, column) for row in rows) / len(rows) for column in columns}
+    return {column: sum(getattr(row, column) for row in rows) / len(rows) for column in RATE_COLUMNS}
+
+
+def precision_recall(rows: list[Row]) -> dict[str, Score]:
+    """Precision and recall per parameter and for all of them together ("wszystkie")."""
+
+    def score(selected: list[Row]) -> Score:
+        tp, fp, fn = (sum(getattr(row, flag) for row in selected) for flag in ("tp", "fp", "fn"))
+        return Score(tp / (tp + fp) if tp + fp else None, tp / (tp + fn) if tp + fn else None)
+
+    result = {
+        parameter: score([row for row in rows if row.parametr == parameter]) for parameter in PARAMETERS
+    }
+    result["wszystkie"] = score(rows)
+    return result

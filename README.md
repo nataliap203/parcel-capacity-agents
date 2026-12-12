@@ -22,7 +22,7 @@ flowchart TB
     META["Symbol terenu z meta.json"] --> BM25["Wybierz paragrafy przez BM25"]
     TEXT["Tekst uchwały z datasetu"] --> PARSE["Podziel tekst na numerowane paragrafy"] --> BM25
     BM25 --> EXTRACT["Odczytaj ustalenia ogólne i szczegółowe"]
-    EXTRACT --> CONSTRAINTS["Constraint: teren, parametr, wartość, jednostka, cytat i paragraf"]
+    EXTRACT --> CONSTRAINTS["Constraint: parametr, status, zakres, wartość, cytat i paragraf (jednostka wynika z parametru)"]
 ```
 
 ### Krytyk

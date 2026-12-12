@@ -20,6 +20,8 @@ KEYWORDS: dict[Parameter, str] = {
     "max_kondygnacje": "kondygnacje liczba kondygnacji nadziemnych maksymalna",
 }
 DEFINITIONS = re.compile(r"\bIlekroć\b", re.IGNORECASE)
+# "1. Dla terenu 1ZC-p:" - the first ustęp that is a block for one more terrain, not a lead-in.
+OTHER_TERRAIN_BLOCK = re.compile(r"^(?:\d+\.\s*)?Dla\s+(?:teren|ulic|obszar)\w*\b", re.IGNORECASE)
 
 
 def normalize(text: str) -> str:
@@ -77,7 +79,8 @@ def select_fragments(units: list[Unit], symbol: str, top_k: int = 3) -> list[int
         by_paragraph[unit.paragraf].append(index)
 
     # Detailed provisions: the symbol in the lead of a § takes the whole §. The symbol in an
-    # ustęp takes that ustęp and the first one of its §.
+    # ustęp takes that ustęp and the first unit of its § (the lead-in), unless that one is the block
+    # of another terrain ("1. Dla terenu 1ZC-p:"), whose values would be mistaken for ours.
     pattern = symbol_pattern(symbol)
     chosen: set[int] = set()
     detailed_paragraphs: set[str] = set()
@@ -89,7 +92,10 @@ def select_fragments(units: list[Unit], symbol: str, top_k: int = 3) -> list[int
         if unit.ustep is None:
             chosen.update(members)
         else:
-            chosen.update((index, members[0]))
+            chosen.add(index)
+            first = units[members[0]]
+            if not (first.ustep is not None and OTHER_TERRAIN_BLOCK.match(first.tekst)):
+                chosen.add(members[0])
 
     # General provisions: the best units per parameter among the remaining general chapters.
     candidates = [

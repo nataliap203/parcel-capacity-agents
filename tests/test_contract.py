@@ -1,10 +1,11 @@
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from projekt_nlp.contract import UNITS, Constraint, Feedback, Report, RunTrace
+from projekt_nlp.contract import UNITS, Constraint, Extraction, Feedback, Report, RunTrace
 
 LABELS = sorted(Path(__file__).parents[1].glob("dataset/tereny/*/labels.json"))
 
@@ -115,16 +116,82 @@ def test_all_labels_fit_the_contract():
                 assert UNITS.get(c.parameter) == item["unit"]
 
 
-def test_feedback_report_trace():
-    report = Report(
-        constraints=[numeric()], feedback=[Feedback(parameter="max_wysokosc", message="sprawdź jednostkę")]
+def test_extraction_rejects_duplicate_parameters():
+    Extraction(constraints=[numeric(), numeric(parameter="min_pbc", value=25.0)])
+    with pytest.raises(ValidationError, match="more than once"):
+        Extraction(constraints=[numeric(), numeric(value=20.0)])
+
+
+def report(**kw):
+    base = {
+        "case_id": "125146__8214169",
+        "symbol": "MW 5",
+        "constraints_before_critic": [numeric()],
+        "constraints": [numeric()],
+        "missing": ["przeznaczenie", "intensywnosc_max", "min_pbc", "max_kondygnacje"],
+    }
+    return Report(**{**base, **kw})
+
+
+def test_report_roundtrip_and_optional_pum():
+    r = report(
+        pum_per_1000m2=1250.5,
+        feedback=[Feedback(parameter="max_wysokosc", kind="jednostka", message="sprawdź jednostkę")],
     )
-    assert Report.model_validate_json(report.model_dump_json()) == report
-    trace = RunTrace(
-        strategy="S", model="m", prompt_version="v1", input_tokens=10, output_tokens=5, duration_s=1.2
+    assert Report.model_validate_json(r.model_dump_json()) == r
+    assert report().pum_per_1000m2 is None
+    with pytest.raises(ValidationError):
+        report(pum_per_1000m2=-1.0)
+
+
+def test_report_missing_must_match_the_constraints():
+    with pytest.raises(ValidationError, match="missing must list"):
+        report(missing=["przeznaczenie"])
+    with pytest.raises(ValidationError, match="missing must list"):
+        report(missing=["max_wysokosc", "przeznaczenie", "intensywnosc_max", "min_pbc", "max_kondygnacje"])
+    # a parameter marked missing counts the same as one that is left out
+    gap = Constraint(parameter="min_pbc", status="missing")
+    report(
+        constraints=[numeric(), gap],
+        missing=["przeznaczenie", "intensywnosc_max", "min_pbc", "max_kondygnacje"],
     )
-    assert trace.strategy == "S"
+
+
+def test_report_rejects_duplicates_before_and_after_the_critic():
+    with pytest.raises(ValidationError, match="more than once"):
+        report(constraints=[numeric(), numeric(value=20.0)])
+    with pytest.raises(ValidationError, match="more than once"):
+        report(constraints_before_critic=[numeric(), numeric(value=20.0)])
+
+
+def test_feedback_kind():
+    assert Feedback(parameter="min_pbc", kind="konflikt", message="dwa przepisy").kind == "konflikt"
     with pytest.raises(ValidationError):
-        RunTrace(strategy="X", model="m", prompt_version="v1", input_tokens=1, output_tokens=1, duration_s=0)
+        Feedback(parameter="min_pbc", kind="inne", message="x")
     with pytest.raises(ValidationError):
-        Feedback(parameter="min_pbc", message=" ")
+        Feedback(parameter="min_pbc", kind="konflikt", message=" ")
+
+
+def trace(**kw):
+    base = {
+        "case_id": "125146__8214169",
+        "run_id": "run-1",
+        "repetition": 1,
+        "started_at": datetime(2026, 12, 12, 10, 0, tzinfo=UTC),
+        "strategy": "S",
+        "model": "m",
+        "prompt_version": "v1",
+        "input_tokens": 10,
+        "output_tokens": 5,
+        "duration_s": 1.2,
+        "cost_usd": 0.003,
+    }
+    return RunTrace(**{**base, **kw})
+
+
+def test_run_trace():
+    t = trace()
+    assert RunTrace.model_validate_json(t.model_dump_json()) == t
+    for bad in ({"strategy": "X"}, {"repetition": 0}, {"cost_usd": -0.1}, {"run_id": " "}):
+        with pytest.raises(ValidationError):
+            trace(**bad)

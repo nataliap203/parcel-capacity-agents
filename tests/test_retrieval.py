@@ -66,12 +66,30 @@ def test_symbol_in_paragraph_lead_takes_whole_paragraph():
 
 def test_symbol_in_ustep_takes_it_and_the_first_ustep():
     units = [
-        unit("5", "1", "1. Dla terenu 1MW1:", DETAILED),
+        unit("5", "1", "1. Ustala się dla obszaru:", DETAILED),
         unit("5", "2", "2. Dla terenu 1MW2:", DETAILED),
         unit("5", "3", "3. Dla terenu 1MW:", DETAILED),
         unit("5", "4", "4. Dla terenu 1MW3:", DETAILED),
     ]
     assert select_fragments(units, "1MW") == [0, 2]
+
+
+def test_first_ustep_of_another_terrain_is_not_added():
+    units = [
+        unit("5", "1", "1. Dla terenu 1ZC-p:\n1) Przeznaczenie terenu", DETAILED),
+        unit("5", "2", "2. Dla terenu 2 UU:", DETAILED),
+        unit("5", "3", "3. Dla terenu 1MW:", DETAILED),
+    ]
+    assert select_fragments(units, "1MW") == [2]
+
+
+def test_lead_in_without_ustep_is_added_even_if_it_says_for_the_area():
+    units = [
+        unit("5", None, "Ustalenia dla obszaru C:", DETAILED),
+        unit("5", "1", "1. Dla terenu C1 U:", DETAILED),
+        unit("5", "2", "2. Dla terenu C8 MW/U:", DETAILED),
+    ]
+    assert select_fragments(units, "C8 MW/U") == [0, 2]
 
 
 def test_other_terrains_detailed_chapters_are_not_searched_generally():
@@ -144,3 +162,4 @@ def test_other_terrains_of_a_shared_paragraph_are_left_out():
     found = {(u.paragraf, u.ustep) for u in fragments_for(case)}
     assert ("16", "26") in found
     assert ("16", "25") not in found and ("16", "27") not in found
+    assert ("16", "1") not in found  # "1. Dla terenu 1ZC-p:" is a block of another terrain
