@@ -44,6 +44,12 @@ flowchart TB
     MERGE --> OUT["Report: JSON i Markdown z wynikiem, brakami i zastrzeżeniami"]
 ```
 
+## Konfiguracja i prompty
+
+Ustawienia są w [config.yaml](config.yaml) i walidowane w [config.py](src/projekt_nlp/config.py). Prompty leżą w `prompts/<prompt_version>/`: `ekstrakcja.md`, `krytyk.md`, `baseline.md` i `zasady_parametrow.md`. Ostatni plik z zasadami odczytu 5 parametrów trafia do promptów B i S, więc różnica wyników nie wynika z innej instrukcji, tylko z orkiestracji. Zmiana treści promptu oznacza nowy katalog (`v2/`) i nową wartość `prompt_version`. Dzięki temu każdy wynik w `runs/` (pole `prompt_version` w `RunTrace`) da się powiązać z promptem.
+
+**Ograniczenie powtarzalności.** Chcieliśmy `temperature: 0`, ale `claude-sonnet-5-5` nie przyjmuje innej wartości niż domyślna (`langchain-anthropic` zgłasza `ValueError`). Dlatego `model.temperature` to `null`, a wyniki mogą różnić się między powtórzeniami tego samego przypadku. Benchmark powtarza przypadki (`RunTrace.repetition`), żeby to zmierzyć.
+
 ## Dataset
 
 [Dataset](dataset/README.md) zawiera 20 terenów z 10 planów i podział na 6 przypadków dev oraz 14 test. `labels.json` trafia wyłącznie do benchmarku. Etykiety pochodzą z danych miasta i preanotacji modelu, a ręczna weryfikacja pozostaje w toku.
