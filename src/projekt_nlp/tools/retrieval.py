@@ -72,15 +72,16 @@ def _is_detailed(unit: Unit) -> bool:
     return "szczegółow" in heading and "zasad" not in heading
 
 
-def select_fragments(units: list[Unit], symbol: str, top_k: int = 3) -> list[int]:
-    """Indexes (in the order of the resolution) of the units to show for the terrain."""
+def terrain_units(units: list[Unit], symbol: str) -> tuple[set[int], set[str]]:
+    """Detailed provisions of one terrain: (indexes of the units, § numbers they belong to).
+
+    The symbol in the lead of a § takes the whole §. The symbol in an ustęp takes that ustęp and the
+    first unit of its § (the lead-in), unless that one is the block of another terrain
+    ("1. Dla terenu 1ZC-p:"), whose values would be mistaken for ours."""
     by_paragraph: dict[str, list[int]] = defaultdict(list)
     for index, unit in enumerate(units):
         by_paragraph[unit.paragraf].append(index)
 
-    # Detailed provisions: the symbol in the lead of a § takes the whole §. The symbol in an
-    # ustęp takes that ustęp and the first unit of its § (the lead-in), unless that one is the block
-    # of another terrain ("1. Dla terenu 1ZC-p:"), whose values would be mistaken for ours.
     pattern = symbol_pattern(symbol)
     chosen: set[int] = set()
     detailed_paragraphs: set[str] = set()
@@ -96,6 +97,17 @@ def select_fragments(units: list[Unit], symbol: str, top_k: int = 3) -> list[int
             first = units[members[0]]
             if not (first.ustep is not None and OTHER_TERRAIN_BLOCK.match(first.tekst)):
                 chosen.add(members[0])
+    return chosen, detailed_paragraphs
+
+
+def select_fragments(units: list[Unit], symbol: str, top_k: int = 3) -> list[int]:
+    """Indexes (in the order of the resolution) of the units to show for the terrain."""
+    by_paragraph: dict[str, list[int]] = defaultdict(list)
+    for index, unit in enumerate(units):
+        by_paragraph[unit.paragraf].append(index)
+
+    # Detailed provisions: found by the symbol.
+    chosen, detailed_paragraphs = terrain_units(units, symbol)
 
     # General provisions: the best units per parameter among the remaining general chapters.
     candidates = [
