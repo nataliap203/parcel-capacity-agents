@@ -6,7 +6,7 @@ Projekt porównuje dwie strategie ekstrakcji ustaleń planistycznych z warszawsk
 
 ## Do wtorku 15.12
 
-- [ ] **Wczytanie datasetu.** Dla każdego przypadku pobrać symbol terenu i ścieżkę do tekstu uchwały z `meta.json`.
+- [x] **Wczytanie datasetu.** Dla każdego przypadku pobrać symbol terenu i ścieżkę do tekstu uchwały z `meta.json`.
 - [ ] **Strategia B.** Jeden agent wyciąga ustalenia z tekstu uchwały dla wskazanego terenu i zwraca JSON.
 - [ ] **Strategia S.** Agenci działają kolejno. Ekstraktor wyciąga ustalenia, krytyk sprawdza cytaty, a krok raportu zapisuje wynik w tym samym formacie JSON co B.
 - [ ] **Benchmark na JSON-ach.** Uruchomić B i S na tych samych przypadkach, porównać wyniki z `labels.json` i zapisać osobne podsumowanie dla obu strategii.
@@ -22,7 +22,7 @@ flowchart TB
     META["Symbol terenu z meta.json"] --> BM25["Wybierz paragrafy przez BM25"]
     TEXT["Tekst uchwały z datasetu"] --> PARSE["Podziel tekst na numerowane paragrafy"] --> BM25
     BM25 --> EXTRACT["Odczytaj ustalenia ogólne i szczegółowe"]
-    EXTRACT --> CONSTRAINTS["Constraint: teren, parametr, wartość, jednostka, cytat i paragraf"]
+    EXTRACT --> CONSTRAINTS["Constraint: parametr, status, zakres, wartość, cytat i paragraf (jednostka wynika z parametru)"]
 ```
 
 ### Krytyk
