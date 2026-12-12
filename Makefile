@@ -1,7 +1,7 @@
-.PHONY: help install test lint format check example
+.PHONY: help install test lint format check example paragraphs
 
 help:  ## Show available targets
-	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-12s %s\n", $$1, $$2}'
 
 install:  ## Install dependencies (incl. dev)
 	uv sync
@@ -22,3 +22,7 @@ check:  ## Lint, check formatting and run tests (CI-style)
 
 example:  ## Run the example graph (needs ANTHROPIC_API_KEY)
 	uv run example
+
+CASE ?= 125276__8214143
+paragraphs:  ## Print parsed units: make paragraphs [CASE=<case_id>] [PAR=<nr §>]
+	uv run python -m projekt_nlp.tools.paragraphs $(CASE) $(if $(PAR),--par $(PAR))
