@@ -1,7 +1,6 @@
 """Extract, check and correct planning constraints on a sample paragraph."""
 
 import argparse
-import re
 
 from langchain_anthropic import ChatAnthropic
 from langchain_core.tracers.langchain import wait_for_all_tracers
@@ -10,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from projekt_nlp.agents.example.state import RunState
 from projekt_nlp.config import Config, load_config
 from projekt_nlp.contract import UNITS, Extraction
+from projekt_nlp.tools.verify import quote_in_text
 
 SAMPLE_TEXT = """\
 § 12. 1. Dla terenu oznaczonego na rysunku planu symbolem 1MW ustala się przeznaczenie
@@ -36,10 +36,6 @@ FEEDBACK_PROMPT = """
 
 Krytyk odrzucił poprzednią odpowiedź. Popraw wskazane parametry, cytując uchwałę dosłownie:
 {items}"""
-
-
-def _norm(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
 
 
 def build_graph(cfg: Config, break_quote: bool = False):
@@ -75,10 +71,9 @@ def build_graph(cfg: Config, break_quote: bool = False):
     def check(state: RunState) -> dict:
         # `extracted` holds every pass (append-only), so the latest answer per parameter wins.
         latest = {constraint.parameter: constraint for constraint in state.extracted}
-        text = _norm(state.text)
         reviewed, feedback = [], {}
         for parameter, constraint in latest.items():
-            if constraint.status == "missing" or _norm(constraint.quote) in text:
+            if constraint.status == "missing" or quote_in_text(constraint.quote, state.text):
                 reviewed.append(constraint)
             else:
                 feedback[parameter] = f"cytat nie występuje w uchwale: {constraint.quote!r}"
