@@ -22,7 +22,10 @@ def test_config_has_run_settings():
     assert cfg.prompt_version == "v1"
     assert cfg.retrieval.top_k == 3
     assert (cfg.llm.max_retries, cfg.llm.api_retries) == (2, 4)
-    assert (cfg.b.max_tool_calls, cfg.b.max_tool_output_chars) == (15, 8000)
+    assert cfg.narzedzia.max_tool_output_chars == 8000
+    calls = cfg.narzedzia.max_tool_calls
+    assert (calls.baseline, calls.zrodla, calls.raport) == (15, 10, 3)
+    assert cfg.zrodla.max_fragment_tokens == 20000
     assert (cfg.kalkulator.wysokosc_kondygnacji_m, cfg.kalkulator.wspolczynnik_pum) == (3.0, 0.75)
 
 

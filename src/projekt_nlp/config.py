@@ -33,9 +33,19 @@ class LlmConfig(Section):
     api_retries: int = Field(ge=0)  # retries after an API error
 
 
-class BConfig(Section):
-    max_tool_calls: int = Field(gt=0)
+class MaxToolCalls(Section):
+    baseline: int = Field(gt=0)  # B
+    zrodla: int = Field(gt=0)  # Source agent
+    raport: int = Field(gt=0)  # Report agent
+
+
+class NarzedziaConfig(Section):
     max_tool_output_chars: int = Field(gt=0)
+    max_tool_calls: MaxToolCalls
+
+
+class ZrodlaConfig(Section):
+    max_fragment_tokens: int = Field(gt=0)  # length limit of the text passed to the extraction
 
 
 class KalkulatorConfig(Section):
@@ -49,7 +59,8 @@ class Config(Section):
     max_critic_iterations: int = Field(ge=0)
     retrieval: RetrievalConfig
     llm: LlmConfig
-    b: BConfig
+    narzedzia: NarzedziaConfig
+    zrodla: ZrodlaConfig
     kalkulator: KalkulatorConfig
 
 

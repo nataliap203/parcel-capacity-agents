@@ -11,6 +11,7 @@ model:
 # Katalog prompts/<prompt_version>/. Zmiana treści promptu = nowa wersja (v2/), nigdy edycja v1/ po runach.
 prompt_version: v1
 
+# Zostaje na przyszłość (SL). Strategia S go nie używa.
 max_critic_iterations: 2
 
 retrieval:
@@ -20,9 +21,15 @@ llm:
   max_retries: 2  # ponowienia po błędzie walidacji odpowiedzi (np. zły JSON, naruszony kontrakt)
   api_retries: 4  # ponowienia po błędzie API (limity, timeouty, 5xx)
 
-b:  # strategia B (jeden agent z narzędziami)
-  max_tool_calls: 15
+narzedzia:  # agenci z narzędziami: B (baseline), Agent Źródeł i Agent Raportu
   max_tool_output_chars: 8000
+  max_tool_calls:
+    baseline: 15
+    zrodla: 10
+    raport: 3
+
+zrodla:
+  max_fragment_tokens: 20000  # limit długości tekstu przekazywanego do Ekstrakcji
 
 kalkulator:  # scenariusz bazowy, A = 1000 m²
   wysokosc_kondygnacji_m: 3.0

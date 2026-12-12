@@ -30,6 +30,21 @@ def test_b_and_s_prompts_embed_identical_rules():
         assert rules in render_prompt(name, "v1", **kwargs)
 
 
+def test_critic_prompt_asks_for_decisions_and_forbids_new_values():
+    prompt = load_prompt("krytyk", "v1")
+    assert "decisions" in prompt and "Nie podawaj nowych wartości" in prompt
+    assert "nie możesz zmienić na inny status" in prompt and "`pominiety_wyjatek`" in prompt
+    assert "nie sprawdzaj ich ponownie" in prompt
+    assert "zly_paragraf" in prompt
+
+
+def test_rules_cover_label_edge_cases():
+    rules = load_prompt(SHARED, "v1")
+    assert "podstawową wysokość" in rules  # several heights
+    assert "Kondygnacje podziemne pomijaj" in rules and "górną granicę" in rules
+    assert "wysokoċć" in rules and "Nagłówków fragmentów" in rules
+
+
 def test_render_leaves_braces_in_values_alone():
     text = '{"a": 1} {symbol}'
     out = render_prompt("ekstrakcja", "v1", symbol="MW 5", tekst=text)

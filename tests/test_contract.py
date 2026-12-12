@@ -5,7 +5,19 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from projekt_nlp.contract import UNITS, Constraint, Extraction, Feedback, Report, RunTrace
+from projekt_nlp.contract import (
+    UNITS,
+    Constraint,
+    CriticDecision,
+    CriticReview,
+    Extraction,
+    Feedback,
+    Report,
+    ReportText,
+    RunTrace,
+    SourcePick,
+    SourceSelection,
+)
 
 LABELS = sorted(Path(__file__).parents[1].glob("dataset/tereny/*/labels.json"))
 
@@ -195,3 +207,52 @@ def test_run_trace():
     for bad in ({"strategy": "X"}, {"repetition": 0}, {"cost_usd": -0.1}, {"run_id": " "}):
         with pytest.raises(ValidationError):
             trace(**bad)
+
+
+def test_zly_paragraf_is_a_feedback_kind():
+    assert Feedback(parameter="min_pbc", kind="zly_paragraf", message="inny teren").kind == "zly_paragraf"
+
+
+def test_source_pick_and_selection():
+    pick = SourcePick(paragraf="17a", powod="ustalenia dla terenu")
+    assert pick.ustep is None
+    assert SourceSelection.model_validate_json(SourceSelection(picks=[pick]).model_dump_json()).picks == [
+        pick
+    ]
+    with pytest.raises(ValidationError):
+        SourcePick(paragraf=" ", powod="x")
+    with pytest.raises(ValidationError):
+        SourcePick(paragraf="16", ustep=" ", powod="x")
+    with pytest.raises(ValidationError):
+        SourcePick(paragraf="16", powod="x", extra=1)
+
+
+def test_critic_decision_needs_a_message_with_a_kind():
+    CriticDecision(parameter="min_pbc", status="verified")
+    CriticDecision(parameter="min_pbc", status="conflicting", kind="konflikt", message="dwa przepisy")
+    with pytest.raises(ValidationError, match="requires a message"):
+        CriticDecision(parameter="min_pbc", status="conflicting", kind="konflikt")
+    with pytest.raises(ValidationError):
+        CriticDecision(parameter="min_pbc", status="verified", kind="inne", message="x")
+
+
+def test_critic_review_allows_each_parameter_once():
+    ok = CriticDecision(parameter="min_pbc", status="verified")
+    CriticReview(decisions=[ok, CriticDecision(parameter="max_wysokosc", status="verified")])
+    with pytest.raises(ValidationError, match="more than once"):
+        CriticReview(decisions=[ok, CriticDecision(parameter="min_pbc", status="missing")])
+
+
+def test_report_text():
+    assert ReportText(podsumowanie="ok", do_sprawdzenia=[]).do_sprawdzenia == []
+    with pytest.raises(ValidationError):
+        ReportText(podsumowanie="ok", do_sprawdzenia=[" "])
+    with pytest.raises(ValidationError):
+        ReportText(podsumowanie="ok")
+
+
+def test_report_has_optional_summary_and_checklist():
+    r = report()
+    assert r.podsumowanie is None and r.do_sprawdzenia == []
+    r = report(podsumowanie="Brak PBC.", do_sprawdzenia=["PBC"])
+    assert Report.model_validate_json(r.model_dump_json()) == r

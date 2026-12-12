@@ -11,7 +11,8 @@ Status = Literal["verified", "inferred", "missing", "conflicting"]
 Scope = Literal["ogolne", "szczegolowe"]
 Strategy = Literal["B", "S"]
 # What the critic found wrong: the quote is absent or not in the resolution, it does not show the value,
-# an exception or a cross-reference was overlooked, two provisions conflict, or the unit is wrong.
+# an exception or a cross-reference was overlooked, two provisions conflict, the unit is wrong, or the
+# quote comes from a paragraph that does not apply to this terrain (zly_paragraf).
 FeedbackKind = Literal[
     "brak_cytatu",
     "cytat_nie_w_tekscie",
@@ -19,6 +20,7 @@ FeedbackKind = Literal[
     "pominiety_wyjatek",
     "konflikt",
     "jednostka",
+    "zly_paragraf",
 ]
 NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -62,14 +64,14 @@ class Constraint(BaseModel):
         return self
 
 
-def check_unique(constraints: list[Constraint]) -> list[Constraint]:
+def check_unique[T: Constraint | CriticDecision](items: list[T]) -> list[T]:
     """Every parameter at most once: a duplicate would be resolved silently by whoever reads the list."""
     seen: set[Parameter] = set()
-    for constraint in constraints:
-        if constraint.parameter in seen:
-            raise ValueError(f"parameter {constraint.parameter} occurs more than once")
-        seen.add(constraint.parameter)
-    return constraints
+    for item in items:
+        if item.parameter in seen:
+            raise ValueError(f"parameter {item.parameter} occurs more than once")
+        seen.add(item.parameter)
+    return items
 
 
 class Extraction(BaseModel):
@@ -91,6 +93,63 @@ class Feedback(BaseModel):
     message: NonBlank
 
 
+class SourcePick(BaseModel):
+    """One entry of the Source agent's answer: a § (or one of its ustępy) worth reading."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    paragraf: NonBlank  # "16" or "17a"
+    ustep: NonBlank | None = None  # None = the whole §
+    powod: NonBlank
+
+
+class SourceSelection(BaseModel):
+    """Answer of the Source agent."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    picks: list[SourcePick]
+
+
+class CriticDecision(BaseModel):
+    """Critic's verdict on one parameter: the status it ends up with and, if it objects, what is wrong."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    parameter: Parameter
+    status: Status
+    kind: FeedbackKind | None = None
+    message: NonBlank | None = None  # required when kind is set
+
+    @model_validator(mode="after")
+    def check_message(self) -> CriticDecision:
+        if self.kind is not None and self.message is None:
+            raise ValueError(f"kind {self.kind} requires a message")
+        return self
+
+
+class CriticReview(BaseModel):
+    """Answer of the critic: one decision per parameter, at most."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    decisions: list[CriticDecision]
+
+    @model_validator(mode="after")
+    def check_parameters(self) -> CriticReview:
+        check_unique(self.decisions)
+        return self
+
+
+class ReportText(BaseModel):
+    """Answer of the Report agent."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    podsumowanie: NonBlank
+    do_sprawdzenia: list[NonBlank]
+
+
 class Report(BaseModel):
     """Result for one terrain: the constraints before and after the critic, so that H2 can be counted.
 
@@ -106,6 +165,8 @@ class Report(BaseModel):
     missing: list[Parameter]  # parameters without a value in `constraints`
     pum_per_1000m2: Annotated[float, Field(ge=0)] | None = None  # None when it cannot be calculated
     feedback: list[Feedback] = Field(default_factory=list)
+    podsumowanie: str | None = None  # from the Report agent
+    do_sprawdzenia: list[str] = Field(default_factory=list)  # what a human should double-check
 
     @model_validator(mode="after")
     def check_consistency(self) -> Report:

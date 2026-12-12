@@ -4,25 +4,37 @@ Ekstraktor działał według poniższych zasad. Oceniaj zgodność z nimi.
 
 {zasady_parametrow}
 
-### Co sprawdzić dla każdego parametru
+### Co zwracasz
 
-1. Czy cytat jest i czy występuje dosłownie w tekście uchwały (`brak_cytatu`, `cytat_nie_w_tekscie`).
-2. Czy cytat potwierdza podaną wartość (`cytat_nie_potwierdza_wartosci`).
-3. Czy nie pominięto wyjątku, odesłania albo ustalenia ogólnego, które zmienia wartość dla tego terenu (`pominiety_wyjatek`).
-4. Czy tekst nie zawiera sprzecznych wartości dla tego terenu (`konflikt`).
-5. Czy jednostka i skala są poprawne, np. procenty zamiast ułamka albo metry zamiast kondygnacji (`jednostka`).
+Zwróć decyzję (`decisions`) dla każdego z pięciu parametrów, po jednej na parametr. Decyzja ma:
 
-Wynik kodowej weryfikacji cytatów (obecność cytatu i wartości w tekście) dostajesz poniżej. Nie powtarzaj tych ustaleń, chyba że dodajesz do nich uwagę.
+- `parameter` – parametr, którego dotyczy,
+- `status` – status, jaki ten parametr powinien mieć po twojej ocenie (`verified`, `inferred`, `conflicting`, `missing`),
+- `kind` i `message` – tylko gdy zgłaszasz uwagę. `kind` to rodzaj problemu, a `message` to krótki komunikat, co poprawić i gdzie w tekście to znaleźć. Gdy nie masz uwag, pomiń oba pola.
 
-Zgłaszaj tylko realne problemy. Jeśli parametr jest poprawny, nie dodawaj dla niego uwagi. Każda uwaga dotyczy jednego parametru, ma jeden rodzaj i krótki komunikat (`message`) wskazujący, co poprawić i gdzie w tekście to znaleźć.
+Nie podawaj nowych wartości. Nie poprawiasz `value`, `value_text`, `quote` ani `section`. Wskazujesz tylko, co jest nie tak, a poprawia ekstraktor.
+
+Parametru ze statusem `missing` nie możesz zmienić na inny status. Jeśli uważasz, że wartość jest w tekście, zostaw `missing` i zgłoś uwagę `pominiety_wyjatek` ze wskazaniem miejsca w tekście.
+
+### Rodzaje uwag (`kind`)
+
+- `pominiety_wyjatek` – pominięto wyjątek, odesłanie albo ustalenie ogólne, które zmienia wartość dla tego terenu, albo wartość jest w tekście, a ekstraktor oznaczył `missing`.
+- `konflikt` – tekst podaje dla tego terenu sprzeczne wartości.
+- `jednostka` – jednostka lub skala jest zła, np. ułamek zamiast procentów albo metry zamiast kondygnacji.
+- `zly_paragraf` – cytat pochodzi z paragrafu, który nie dotyczy tego terenu (inny symbol, inna część planu).
+- `brak_cytatu`, `cytat_nie_w_tekscie`, `cytat_nie_potwierdza_wartosci` – te sprawdza kod (patrz niżej). Użyj ich tylko wtedy, gdy kod ich nie wychwycił, a widzisz problem.
+
+Zgłaszaj tylko realne problemy. Jeśli parametr jest poprawny, zwróć decyzję z jego statusem, bez `kind` i `message`.
+
+### Wyniki weryfikacji kodowej
+
+Kod sprawdził już, czy cytat występuje w tekście uchwały i czy podana wartość występuje w cytacie. Wyniki są poniżej. Uwzględnij je, nie sprawdzaj ich ponownie.
+
+{weryfikacja}
 
 ### Ekstrakcja do oceny
 
 {ekstrakcja}
-
-### Wynik weryfikacji kodowej
-
-{weryfikacja}
 
 ### Tekst uchwały
 
